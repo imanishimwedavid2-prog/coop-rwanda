@@ -44,7 +44,8 @@
     .nav-item i { width: 20px; text-align: center; font-size: 16px; }
     .sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
     .user-block { display: flex; align-items: center; gap: 12px; }
-    .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: #fff; flex-shrink: 0; }
+    .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: #fff; flex-shrink: 0; overflow: hidden; }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .user-details { font-size: 13px; }
     .user-details .name { font-weight: 600; }
     .user-details .role { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.4px; }
@@ -63,7 +64,8 @@
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
     .profile-dropdown { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 12px; border-radius: 30px; transition: var(--transition); }
     .profile-dropdown:hover { background: var(--bg-light); }
-    .avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: #fff; }
+    .avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: #fff; overflow: hidden; }
+    .avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
     .name-sm { font-size: 13px; font-weight: 600; }
     .role-sm { font-size: 11px; color: var(--text-muted); }
     .page-content { padding: 28px; flex: 1; animation: fadeIn 0.4s ease; }
@@ -101,6 +103,7 @@
     .status-badge.approved { background: #d1fae5; color: #065f46; }
     .status-badge.rejected { background: #fee2e2; color: #991b1b; }
     .status-badge.active { background: #dbeafe; color: #1e40af; }
+    .status-badge.inactive { background: #f3e8ff; color: #6b21a8; }
     .status-badge.suspended { background: #f3e8ff; color: #6b21a8; }
     .status-badge.completed { background: #d1fae5; color: #065f46; }
     .status-badge.defaulted { background: #fee2e2; color: #991b1b; }
@@ -192,7 +195,52 @@
     .form-group input.error, .form-group select.error, .form-group textarea.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.1); animation: shake 0.4s ease; }
     @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-    /* ===== REGISTRATION SUCCESS FLYER ===== */
+    /* ===== PROFILE PHOTO UPLOAD ===== */
+    .profile-photo-wrapper {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+    }
+    .profile-photo-wrapper img,
+    .profile-photo-wrapper .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .profile-photo-wrapper .photo-placeholder {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .photo-upload-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: #fff;
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(0,114,255,0.3);
+    }
+    .photo-upload-btn:hover { transform: scale(1.1); background: var(--accent-cyan); }
+
+    /* ===== SUCCESS FLYER ===== */
     .success-overlay {
       position: fixed;
       inset: 0;
@@ -591,7 +639,7 @@
     </div>
 
     <div class="dropdown-menu" id="profileMenu">
-      <button onclick="showToast('Profile settings coming soon','info')"><i class="fas fa-user"></i> My Profile</button>
+      <button onclick="navigateTo('profile')"><i class="fas fa-user"></i> My Profile</button>
       <button class="danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
     </div>
 
@@ -695,6 +743,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+// ============================================================
+// CLOUDINARY CONFIG (HINDURA IYI)
+// ============================================================
+const CLOUDINARY_CLOUD_NAME = "dnsqlbmie"; // <-- Shyiramo Cloud Name yawe
+const CLOUDINARY_UPLOAD_PRESET = "coop_rwanda"; // <-- Shyiramo Upload Preset yawe (Igomba kuba ari "Unsigned")
 
 // ============================================================
 // GLOBAL STATE
@@ -844,15 +898,11 @@ window.showRegistrationSuccess = function(fullName, tracking) {
     `Welcome, <strong>${sanitize(fullName)}</strong>! Your application has been received.`;
   document.getElementById('successTracking').textContent = tracking;
 
-  // Reset copy button
   const copyBtn = document.getElementById('copyTrackingBtn');
   copyBtn.classList.remove('copied');
   copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Code';
 
-  // Generate confetti
   spawnConfetti();
-
-  // Show overlay
   document.getElementById('successOverlay').classList.add('open');
 };
 
@@ -976,7 +1026,6 @@ window.activateAccount = function() {
   showToast('Use "Forgot password" on the login page to set your password after approval.', 'info');
 };
 
-// FIXED: submitRegistration - uses auth and shows animated success flyer
 window.submitRegistration = async function() {
   const fullName = document.getElementById('regFullName').value.trim();
   const nationalId = document.getElementById('regNationalId').value.trim();
@@ -1002,7 +1051,6 @@ window.submitRegistration = async function() {
   let registrationCredential = null;
 
   try {
-    // FIXED: Use 'auth' instead of 'registrationAuth'
     registrationCredential = await createUserWithEmailAndPassword(auth, email, password);
     const uid = registrationCredential.user.uid;
 
@@ -1032,10 +1080,8 @@ window.submitRegistration = async function() {
 
     await addDoc(collection(db, 'applications'), application);
 
-    // Sign out the registration account so they can't enter until approved
     await signOut(auth);
 
-    // Reset form
     ['regFullName','regNationalId','regPhone','regEmail','regPassword','regConfirmPassword',
      'regDob','regProvince','regDistrict','regSector','regCell','regVillage'].forEach(id => {
       const el = document.getElementById(id);
@@ -1045,7 +1091,6 @@ window.submitRegistration = async function() {
     btn.disabled = false;
     btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
 
-    // Show the beautiful animated success flyer
     showRegistrationSuccess(fullName, tracking);
 
   } catch (err) {
@@ -1218,17 +1263,21 @@ onAuthStateChanged(auth, async (user) => {
         return;
       }
       const profile = profileSnap.data();
+      
+      // Check active status
       if (profile.active === false) {
-        showToast('Account suspended. Contact admin.', 'error');
+        showToast('Your account is inactive. Please contact the Super Admin.', 'error');
         await signOut(auth);
         return;
       }
+
       state.currentUser = user;
       state.userProfile = { id: user.uid, ...profile };
       showApp();
       attachDataListeners();
       renderSidebar();
       renderTopbar();
+      updateAvatarUI();
       activeNav = 'dashboard';
       renderPage('dashboard');
     } catch (e) {
@@ -1573,6 +1622,7 @@ window.approveApplication = async function(id) {
         cell: app.cell || '',
         village: app.village || '',
         status: 'ACTIVE',
+        role: 'MEMBER',
         userId: app.userId || null,
         createdAt: serverTimestamp(),
         regDate: todayISO(),
@@ -1655,21 +1705,102 @@ function renderMembers() {
     <div class="table-wrapper">
       <div class="table-header"><h3>Members (${members.length})</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Member ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Status</th><th>Joined</th></tr></thead>
+        <thead><tr><th>Member ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
         <tbody>
-          ${members.length === 0 ? '<tr><td colspan="6" class="empty-state">No members</td></tr>' :
+          ${members.length === 0 ? '<tr><td colspan="8" class="empty-state">No members</td></tr>' :
             members.map(m => `<tr>
               <td><strong>${m.memberId || m.id}</strong></td>
               <td>${sanitize(m.fullName || m.name)}</td>
               <td>${sanitize(m.phone)}</td>
               <td>${sanitize(m.email)}</td>
+              <td><span class="tag">${ROLE_LABELS[m.role] || m.role || 'MEMBER'}</span></td>
               <td><span class="status-badge ${(m.status||'').toLowerCase()}">${m.status}</span></td>
               <td class="text-sm">${fmtDate(m.createdAt || m.regDate)}</td>
+              <td>
+                <button class="btn btn-sm btn-secondary" onclick="openRoleModal('${m.id}','${m.memberId || ''}','${m.role || 'MEMBER'}')" title="Change Role"><i class="fas fa-user-tag"></i></button>
+                <button class="btn btn-sm btn-secondary" onclick="openStatusModal('${m.id}','${m.status}')" title="Change Status"><i class="fas fa-toggle-on"></i></button>
+              </td>
             </tr>`).join('')}
         </tbody>
       </table></div>
     </div>`;
 }
+
+window.openRoleModal = function(memberDocId, memberId, currentRole) {
+  openModal('Change Role', `
+    <p class="text-sm text-muted mb-4">Assign a new role for <strong>${sanitize(memberId)}</strong>.</p>
+    <div class="form-group">
+      <label>New Role</label>
+      <select id="newRoleSelect">
+        <option value="MEMBER" ${currentRole === 'MEMBER' ? 'selected' : ''}>Member</option>
+        <option value="LOAN_OFFICER" ${currentRole === 'LOAN_OFFICER' ? 'selected' : ''}>Loan Officer</option>
+        <option value="ACCOUNTANT" ${currentRole === 'ACCOUNTANT' ? 'selected' : ''}>Accountant</option>
+        <option value="SECRETARY" ${currentRole === 'SECRETARY' ? 'selected' : ''}>Secretary</option>
+        <option value="COOPERATIVE_MANAGER" ${currentRole === 'COOPERATIVE_MANAGER' ? 'selected' : ''}>Cooperative Manager</option>
+      </select>
+    </div>
+    <p class="text-sm text-muted">Note: Super Admin cannot be assigned.</p>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="changeUserRole('${memberDocId}')">Save Role</button>`);
+};
+
+window.changeUserRole = async function(memberDocId) {
+  const newRole = document.getElementById('newRoleSelect').value;
+  try {
+    const memberDoc = await getDoc(doc(db, 'members', memberDocId));
+    if (!memberDoc.exists()) throw new Error('Member not found.');
+    const memberData = memberDoc.data();
+    const userId = memberData.userId;
+
+    await updateDoc(doc(db, 'members', memberDocId), { role: newRole });
+
+    if (userId) {
+      await updateDoc(doc(db, 'users', userId), { role: newRole });
+    }
+
+    await writeAuditLog('CHANGE_ROLE', `Changed role for ${memberData.memberId} to ${newRole}`, memberDocId);
+    closeModal();
+    showToast(`Role updated to ${ROLE_LABELS[newRole] || newRole}`, 'success');
+  } catch (err) {
+    showToast(err.message || 'Failed to update role', 'error');
+  }
+};
+
+window.openStatusModal = function(memberDocId, currentStatus) {
+  openModal('Change Status', `
+    <p class="text-sm text-muted mb-4">Change account status for this member.</p>
+    <div class="form-group">
+      <label>Status</label>
+      <select id="newStatusSelect">
+        <option value="ACTIVE" ${currentStatus === 'ACTIVE' ? 'selected' : ''}>Active (Able to log in)</option>
+        <option value="INACTIVE" ${currentStatus === 'INACTIVE' ? 'selected' : ''}>Inactive (Cannot log in)</option>
+      </select>
+    </div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="changeUserStatus('${memberDocId}')">Save Status</button>`);
+};
+
+window.changeUserStatus = async function(memberDocId) {
+  const newStatus = document.getElementById('newStatusSelect').value;
+  try {
+    const memberDoc = await getDoc(doc(db, 'members', memberDocId));
+    if (!memberDoc.exists()) throw new Error('Member not found.');
+    const memberData = memberDoc.data();
+    const userId = memberData.userId;
+
+    await updateDoc(doc(db, 'members', memberDocId), { status: newStatus });
+
+    if (userId) {
+      await updateDoc(doc(db, 'users', userId), { active: newStatus === 'ACTIVE' });
+    }
+
+    await writeAuditLog('CHANGE_STATUS', `Changed status for ${memberData.memberId} to ${newStatus}`, memberDocId);
+    closeModal();
+    showToast(`Status updated to ${newStatus}`, 'success');
+  } catch (err) {
+    showToast(err.message || 'Failed to update status', 'error');
+  }
+};
 
 // ============================================================
 // SAVINGS / SHARES / LOANS — STAFF
@@ -2048,17 +2179,153 @@ function renderInventory() {
 // ============================================================
 function renderProfile() {
   const p = state.userProfile;
+  const photoURL = p.photoURL || '';
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>My Profile</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>My Profile & Settings</h3></div>
       <div style="padding:22px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px;">
-          <div><span class="text-muted">Name</span><br/><strong>${sanitize(p.name)}</strong></div>
-          <div><span class="text-muted">Email</span><br/><strong>${sanitize(p.email)}</strong></div>
-          <div><span class="text-muted">Member ID</span><br/><strong>${p.memberId || '—'}</strong></div>
-          <div><span class="text-muted">Role</span><br/><strong>${ROLE_LABELS[p.role] || p.role}</strong></div>
+        <div style="text-align:center; margin-bottom: 24px;">
+          <div class="profile-photo-wrapper">
+            ${photoURL ?
+              `<img src="${photoURL}" alt="Profile Photo" id="profileImageDisplay">` :
+              `<div class="photo-placeholder" id="profileImageDisplay">${getInitials(p.name)}</div>`
+            }
+            <label for="profilePhotoInput" class="photo-upload-btn" title="Upload Photo">
+              <i class="fas fa-camera"></i>
+            </label>
+            <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="uploadProfilePhoto(event)">
+          </div>
+          <div class="text-sm text-muted">Click the camera icon to upload a new photo.</div>
         </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="profName" value="${sanitize(p.name)}" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="profPhone" value="${sanitize(p.phone || '')}" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email (Read-Only)</label>
+            <input type="email" value="${sanitize(p.email)}" disabled style="background:#eef2f6;cursor:not-allowed;" />
+          </div>
+          <div class="form-group">
+            <label>Member ID (Read-Only)</label>
+            <input type="text" value="${p.memberId || '—'}" disabled style="background:#eef2f6;cursor:not-allowed;" />
+          </div>
+        </div>
+        
+        <button class="btn btn-primary mt-2" onclick="saveProfileChanges()"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </div>
+
+    <div class="table-wrapper mt-4"><div class="table-header"><h3>Security Settings</h3></div>
+      <div style="padding:22px;">
+        <p class="text-sm text-muted mb-2">Change your password. You must have at least 6 characters.</p>
+        <div class="form-group" style="max-width:400px;">
+          <label>New Password</label>
+          <input type="password" id="newPwd" placeholder="Enter new password" />
+        </div>
+        <button class="btn btn-secondary" onclick="changePassword()">Update Password</button>
       </div>
     </div>`;
+}
+
+window.saveProfileChanges = async function() {
+  const name = document.getElementById('profName').value.trim();
+  const phone = document.getElementById('profPhone').value.trim();
+  if (!name) return showToast('Name cannot be empty.', 'error');
+
+  try {
+    const uid = state.currentUser.uid;
+    const memberId = state.userProfile.memberId;
+
+    await updateDoc(doc(db, 'users', uid), { name: name, phone: phone });
+    if (memberId) {
+      const memberDocs = state.members.filter(m => m.memberId === memberId);
+      if (memberDocs.length > 0) {
+        await updateDoc(doc(db, 'members', memberDocs[0].id), { fullName: name, phone: phone });
+      }
+    }
+
+    state.userProfile.name = name;
+    state.userProfile.phone = phone;
+    renderTopbar();
+    renderSidebar();
+    showToast('Profile updated successfully!', 'success');
+
+  } catch (err) {
+    console.error("Profile update error:", err);
+    showToast('Failed to update profile.', 'error');
+  }
+};
+
+// ============================================================
+// UPLOAD PROFILE PHOTO TO CLOUDINARY
+// ============================================================
+window.uploadProfilePhoto = async function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  showToast('Uploading photo...', 'info');
+
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+  try {
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+      method: 'POST',
+      body: formData
+    });
+
+    const data = await response.json();
+    if (!data.secure_url) throw new Error("Cloudinary upload failed");
+
+    const photoURL = data.secure_url;
+    const uid = state.currentUser.uid;
+    const memberId = state.userProfile.memberId;
+
+    await updateDoc(doc(db, 'users', uid), { photoURL: photoURL });
+    if (memberId) {
+      const memberDocs = state.members.filter(m => m.memberId === memberId);
+      if (memberDocs.length > 0) {
+        await updateDoc(doc(db, 'members', memberDocs[0].id), { photoURL: photoURL });
+      }
+    }
+
+    state.userProfile.photoURL = photoURL;
+    updateAvatarUI();
+    showToast('Profile photo updated successfully!', 'success');
+
+    const display = document.getElementById('profileImageDisplay');
+    if (display) {
+      display.outerHTML = `<img src="${photoURL}" alt="Profile Photo" id="profileImageDisplay">`;
+    }
+
+  } catch (err) {
+    console.error("Photo upload error:", err);
+    showToast('Failed to upload photo to Cloudinary.', 'error');
+  }
+};
+
+function updateAvatarUI() {
+  const photoURL = state.userProfile.photoURL;
+  const name = state.userProfile.name;
+
+  const avatarTop = document.getElementById('topAvatar');
+  const avatarSide = document.getElementById('sidebarAvatar');
+
+  if (photoURL) {
+    avatarTop.innerHTML = `<img src="${photoURL}" alt="${name}">`;
+    avatarSide.innerHTML = `<img src="${photoURL}" alt="${name}">`;
+  } else {
+    avatarTop.textContent = getInitials(name);
+    avatarSide.textContent = getInitials(name);
+  }
 }
 
 function renderMySavings() {
@@ -2145,9 +2412,63 @@ function renderMyRepayments() {
       </table></div></div>`;
 }
 
+window.openContributionModal = function() {
+  openModal('Make Contribution', `
+    <p class="text-sm text-muted mb-4">Enter the amount you want to contribute to the cooperative.</p>
+    <div class="form-group">
+      <label>Amount (RWF) *</label>
+      <input type="number" id="contribAmt" min="100" placeholder="e.g. 5000" />
+    </div>
+    <div class="form-group">
+      <label>Payment Method *</label>
+      <select id="contribType">
+        <option value="CASH">Cash</option>
+        <option value="MOBILE_MONEY">Mobile Money</option>
+        <option value="BANK_TRANSFER">Bank Transfer</option>
+      </select>
+    </div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitContribution()">Submit Contribution</button>`);
+};
+
+window.submitContribution = async function() {
+  const amount = Number(document.getElementById('contribAmt').value);
+  const type = document.getElementById('contribType').value;
+  if (!amount || amount <= 0) return showToast('Please enter a valid amount.', 'error');
+
+  try {
+    const memberId = state.userProfile.memberId;
+    const memberName = state.userProfile.name;
+    const userId = state.currentUser.uid;
+    const date = todayISO();
+
+    await addDoc(collection(db, 'contributions'), {
+      memberId, memberName, userId, amount, type, date,
+      status: 'PENDING', createdAt: serverTimestamp()
+    });
+
+    await addDoc(collection(db, 'notifications'), {
+      userId: state.currentUser.uid,
+      title: 'Contribution Submitted',
+      message: `Your contribution of ${fmtCurrency(amount)} is pending approval.`,
+      type: 'INFO', read: false, createdAt: serverTimestamp()
+    });
+
+    await writeAuditLog('CONTRIBUTION_REQUEST', `Requested contribution of ${fmtCurrency(amount)}`, memberId);
+    closeModal();
+    showToast('Contribution submitted successfully. Awaiting approval.', 'success');
+  } catch (e) {
+    showToast('Failed to submit contribution.', 'error');
+  }
+};
+
 function renderMyContributions() {
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>My Contributions</h3></div>
+    <div class="table-wrapper">
+      <div class="table-header">
+        <h3>My Contributions</h3>
+        <button class="btn btn-primary btn-sm" onclick="openContributionModal()"><i class="fas fa-plus"></i> Make Contribution</button>
+      </div>
       <div class="table-scroll"><table>
         <thead><tr><th>Date</th><th>Amount</th><th>Type</th><th>Status</th></tr></thead>
         <tbody>${state.contributions.length===0?'<tr><td colspan="4" class="empty-state">No contributions</td></tr>':
