@@ -1,0 +1,1917 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COOP RWANDA · Cooperative Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    :root {
+      --navy: #0b1a2e;
+      --accent-cyan: #00c6ff;
+      --accent-blue: #0072ff;
+      --accent-purple: #8a2be2;
+      --accent-green: #2ecc71;
+      --bg-light: #f5f7fb;
+      --card-white: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.04);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.25s ease;
+    }
+    body { background: var(--bg-light); color: var(--text-dark); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .app-container { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: var(--navy); color: #fff; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; z-index: 100; transition: var(--transition); }
+    .sidebar.collapsed { width: 78px; }
+    .sidebar.collapsed .nav-label, .sidebar.collapsed .brand-text, .sidebar.collapsed .user-details { display: none; }
+    .sidebar-header { display: flex; align-items: center; gap: 12px; padding: 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .brand-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #fff; flex-shrink: 0; }
+    .brand-text { font-weight: 700; font-size: 18px; letter-spacing: -0.5px; white-space: nowrap; }
+    .brand-text small { display: block; font-weight: 400; font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 0.4px; }
+    .sidebar-nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-item { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border-radius: var(--radius-sm); cursor: pointer; color: rgba(255,255,255,0.7); transition: var(--transition); font-size: 14px; font-weight: 500; white-space: nowrap; border: none; background: transparent; width: 100%; text-align: left; }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; transform: translateX(4px); }
+    .nav-item.active { background: linear-gradient(135deg, rgba(0,198,255,0.2), rgba(0,114,255,0.15)); color: #fff; box-shadow: inset 3px 0 0 var(--accent-cyan); }
+    .nav-item i { width: 20px; text-align: center; font-size: 16px; }
+    .sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .user-block { display: flex; align-items: center; gap: 12px; }
+    .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: #fff; flex-shrink: 0; }
+    .user-details { font-size: 13px; }
+    .user-details .name { font-weight: 600; }
+    .user-details .role { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.4px; }
+    .main-content { flex: 1; display: flex; flex-direction: column; overflow-x: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border-light); padding: 0 28px; height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 90; }
+    .topbar-left { display: flex; align-items: center; gap: 16px; flex: 1; }
+    .menu-toggle { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; display: none; padding: 6px; border-radius: 8px; }
+    .search-box { position: relative; max-width: 360px; width: 100%; }
+    .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+    .search-box input { width: 100%; padding: 10px 14px 10px 42px; border: 1px solid var(--border-light); border-radius: 30px; font-size: 13px; background: var(--bg-light); transition: var(--transition); outline: none; }
+    .search-box input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0,114,255,0.08); background: #fff; }
+    .topbar-right { display: flex; align-items: center; gap: 18px; }
+    .notification-btn { position: relative; background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 50%; transition: var(--transition); }
+    .notification-btn:hover { background: var(--bg-light); transform: scale(1.1); }
+    .badge-dot { position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; border: 2px solid #fff; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    .profile-dropdown { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 12px; border-radius: 30px; transition: var(--transition); }
+    .profile-dropdown:hover { background: var(--bg-light); }
+    .avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: #fff; }
+    .name-sm { font-size: 13px; font-weight: 600; }
+    .role-sm { font-size: 11px; color: var(--text-muted); }
+    .page-content { padding: 28px; flex: 1; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .kpi-card { background: var(--card-white); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-light); transition: var(--transition); display: flex; flex-direction: column; gap: 8px; animation: slideUp 0.5s ease backwards; }
+    .kpi-card:nth-child(1) { animation-delay: 0.05s; }
+    .kpi-card:nth-child(2) { animation-delay: 0.1s; }
+    .kpi-card:nth-child(3) { animation-delay: 0.15s; }
+    .kpi-card:nth-child(4) { animation-delay: 0.2s; }
+    .kpi-card:nth-child(5) { animation-delay: 0.25s; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+    .kpi-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 4px; transition: var(--transition); }
+    .kpi-card:hover .kpi-icon { transform: scale(1.1) rotate(-5deg); }
+    .kpi-icon.blue { background: rgba(0,114,255,0.1); color: var(--accent-blue); }
+    .kpi-icon.cyan { background: rgba(0,198,255,0.1); color: var(--accent-cyan); }
+    .kpi-icon.purple { background: rgba(138,43,226,0.1); color: var(--accent-purple); }
+    .kpi-icon.green { background: rgba(46,204,113,0.1); color: var(--accent-green); }
+    .table-wrapper { background: var(--card-white); border-radius: var(--radius); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 24px; animation: slideUp 0.5s ease; }
+    .table-header { padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); flex-wrap: wrap; gap: 12px; }
+    .table-header h3 { font-size: 16px; font-weight: 700; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+    th { text-align: left; padding: 12px 22px; background: #fafbfc; color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border-light); white-space: nowrap; }
+    td { padding: 14px 22px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr { transition: var(--transition); }
+    tr:hover td { background: #fafbfc; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 30px; font-size: 11px; font-weight: 600; text-transform: capitalize; }
+    .status-badge.pending { background: #fef3c7; color: #92400e; }
+    .status-badge.approved { background: #d1fae5; color: #065f46; }
+    .status-badge.rejected { background: #fee2e2; color: #991b1b; }
+    .status-badge.active { background: #dbeafe; color: #1e40af; }
+    .status-badge.suspended { background: #f3e8ff; color: #6b21a8; }
+    .status-badge.completed { background: #d1fae5; color: #065f46; }
+    .status-badge.defaulted { background: #fee2e2; color: #991b1b; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: var(--transition); font-family: inherit; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); color: #fff; box-shadow: 0 4px 12px rgba(0,114,255,0.2); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,114,255,0.3); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-secondary { background: var(--bg-light); color: var(--text-dark); border: 1px solid var(--border-light); }
+    .btn-secondary:hover { background: #eef2f6; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border-light); border-radius: 10px; font-size: 13px; font-family: inherit; transition: var(--transition); outline: none; background: #fff; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0,114,255,0.08); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal { background: #fff; border-radius: var(--radius); max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 48px rgba(0,0,0,0.15); animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-header { padding: 22px 24px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+    .modal-header h2 { font-size: 18px; font-weight: 700; }
+    .modal-body { padding: 20px 24px; }
+    .modal-footer { padding: 0 24px 22px; display: flex; justify-content: flex-end; gap: 10px; }
+    .close-modal { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 8px; transition: var(--transition); }
+    .close-modal:hover { background: var(--bg-light); transform: rotate(90deg); }
+    .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 2000; }
+    .toast { background: #fff; border-radius: 12px; padding: 14px 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; min-width: 280px; animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); border-left: 4px solid var(--accent-green); }
+    .toast.error { border-left-color: #ef4444; }
+    .toast.info { border-left-color: var(--accent-blue); }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(60px) scale(0.9); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .chart-card { background: var(--card-white); border-radius: var(--radius); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); padding: 20px 22px; animation: slideUp 0.5s ease; }
+    .chart-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+    .chart-container { position: relative; height: 220px; }
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 20% 30%, #0b1a2e, #122b44); padding: 24px; position: relative; overflow: hidden; }
+    .auth-page::before { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,198,255,0.15), transparent 70%); top: -200px; right: -100px; animation: float 8s ease-in-out infinite; }
+    .auth-page::after { content: ''; position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(138,43,226,0.15), transparent 70%); bottom: -150px; left: -100px; animation: float 10s ease-in-out infinite reverse; }
+    @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.1); } }
+    .auth-card { background: #fff; border-radius: 24px; max-width: 440px; width: 100%; padding: 36px 32px; box-shadow: 0 24px 60px rgba(0,0,0,0.25); animation: authCardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; z-index: 1; }
+    @keyframes authCardIn { from { opacity: 0; transform: translateY(40px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .auth-brand .brand-icon { width: 44px; height: 44px; font-size: 20px; animation: brandPulse 3s ease-in-out infinite; }
+    @keyframes brandPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,198,255,0.4); } 50% { box-shadow: 0 0 0 10px rgba(0,198,255,0); } }
+    .auth-brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+    .auth-brand p { font-size: 12px; color: var(--text-muted); }
+    .auth-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .auth-card .sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+    .auth-card .btn { width: 100%; justify-content: center; padding: 12px; font-size: 14px; }
+    .auth-footer { margin-top: 20px; text-align: center; font-size: 13px; color: var(--text-muted); }
+    .auth-footer a { color: var(--accent-blue); text-decoration: none; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .auth-footer a:hover { color: var(--accent-cyan); }
+    .demo-hint { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #0369a1; margin-top: 18px; }
+    .hidden { display: none !important; }
+    .text-muted { color: var(--text-muted); }
+    .text-sm { font-size: 12px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-4 { margin-bottom: 16px; }
+    .flex { display: flex; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .w-full { width: 100%; }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+    .empty-state i { font-size: 42px; margin-bottom: 12px; opacity: 0.4; }
+    .empty-state p { font-size: 14px; }
+    .spinner { border: 3px solid #f1f5f9; border-top: 3px solid var(--accent-blue); border-radius: 50%; width: 32px; height: 32px; animation: spin 0.8s linear infinite; margin: 0 auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .dropdown-menu { position: absolute; top: 56px; right: 16px; background: #fff; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); border: 1px solid var(--border-light); min-width: 200px; z-index: 200; display: none; overflow: hidden; }
+    .dropdown-menu.open { display: block; animation: dropdownIn 0.2s ease; }
+    @keyframes dropdownIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .dropdown-menu button { width: 100%; padding: 12px 16px; background: none; border: none; text-align: left; font-size: 13px; font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text-dark); transition: var(--transition); }
+    .dropdown-menu button:hover { background: var(--bg-light); padding-left: 20px; }
+    .dropdown-menu button.danger { color: #dc2626; }
+    .notification-panel { position: absolute; top: 56px; right: 80px; background: #fff; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); border: 1px solid var(--border-light); width: 340px; max-height: 400px; overflow-y: auto; z-index: 200; display: none; }
+    .notification-panel.open { display: block; animation: dropdownIn 0.2s ease; }
+    .notif-item { padding: 14px 16px; border-bottom: 1px solid var(--border-light); font-size: 13px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: var(--transition); }
+    .notif-item:hover { background: #fafbfc; }
+    .notif-item.unread { background: #f0f9ff; }
+    .notif-dot { width: 8px; height: 8px; background: var(--accent-blue); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .notif-item.read .notif-dot { background: transparent; }
+    .notif-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--bg-light); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .print-card { border: 2px solid var(--navy); border-radius: 16px; padding: 20px; background: linear-gradient(135deg, #fff, #f8fafc); }
+    .form-group input.error, .form-group select.error, .form-group textarea.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.1); animation: shake 0.4s ease; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @media (max-width: 1024px) { .chart-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); width: 260px; }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .menu-toggle { display: block; }
+      .page-content { padding: 18px; }
+      .form-row { grid-template-columns: 1fr; }
+      .topbar { padding: 0 16px; }
+      .profile-dropdown .name-sm, .profile-dropdown .role-sm { display: none; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } .auth-card { padding: 28px 20px; } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.5); }
+  </style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen" class="auth-page">
+  <div class="auth-card">
+    <div id="loginView">
+      <div class="auth-brand">
+        <div class="brand-icon">V</div>
+        <div><h1>COOP RWANDA</h1><p>Empowering Cooperatives Through Digital Innovation</p></div>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to your cooperative dashboard</p>
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <label style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="rememberMe" /> Remember me
+        </label>
+        <a style="font-size:12px; color:var(--accent-blue); cursor:pointer;" onclick="handleForgotPassword()">Forgot password?</a>
+      </div>
+      <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Sign In <i class="fas fa-arrow-right"></i></button>
+      <div class="auth-footer">New member? <a onclick="switchAuthView('register')">Register here</a></div>
+      <div class="auth-footer" style="margin-top:8px;"><a onclick="switchAuthView('track')">Check application status</a></div>
+    </div>
+
+    <div id="registerView" class="hidden">
+      <div class="auth-brand">
+        <div class="brand-icon">V</div>
+        <div><h1>COOP RWANDA</h1><p>Member Registration</p></div>
+      </div>
+      <h2>Join the cooperative</h2>
+      <p class="sub">Submit your application for review</p>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="regFullName" placeholder="Jean Doe" /></div>
+        <div class="form-group"><label>National ID *</label><input type="text" id="regNationalId" placeholder="1199070012345678" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone *</label><input type="text" id="regPhone" placeholder="0788123456" /></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="regEmail" placeholder="jean@example.com" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="regPassword" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required />
+        </div>
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input type="password" id="regConfirmPassword" placeholder="Repeat your password" autocomplete="new-password" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Gender</label><select id="regGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="form-group"><label>Date of Birth</label><input type="date" id="regDob" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Province</label><input type="text" id="regProvince" placeholder="Kigali" /></div>
+        <div class="form-group"><label>District</label><input type="text" id="regDistrict" placeholder="Gasabo" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Sector</label><input type="text" id="regSector" placeholder="Remera" /></div>
+        <div class="form-group"><label>Cell</label><input type="text" id="regCell" placeholder="Nyabisindu" /></div>
+      </div>
+      <div class="form-group"><label>Village</label><input type="text" id="regVillage" placeholder="Amahoro" /></div>
+      <button class="btn btn-primary" id="registerBtn" onclick="submitRegistration()">Submit Application <i class="fas fa-paper-plane"></i></button>
+      <div class="auth-footer">Already registered? <a onclick="switchAuthView('login')">Sign in</a></div>
+    </div>
+
+    <div id="trackView" class="hidden">
+      <div class="auth-brand">
+        <div class="brand-icon">V</div>
+        <div><h1>COOP RWANDA</h1><p>Application Tracking</p></div>
+      </div>
+      <h2>Check your application</h2>
+      <p class="sub">Enter your tracking number to see the status</p>
+      <div class="form-group"><label>Tracking Number</label><input type="text" id="trackInput" placeholder="APP-XXXXXX" /></div>
+      <button class="btn btn-primary" onclick="trackApplication()">Check Status <i class="fas fa-search"></i></button>
+      <div id="trackResult" class="mt-4"></div>
+      <div class="auth-footer"><a onclick="switchAuthView('login')">Back to Sign In</a></div>
+    </div>
+
+    <div id="activationView" class="hidden">
+      <div class="auth-brand">
+        <div class="brand-icon">V</div>
+        <div><h1>COOP RWANDA</h1><p>Account Activation</p></div>
+      </div>
+      <h2>Activate your account</h2>
+      <p class="sub">Create a password to activate your member account</p>
+      <div class="form-group"><label>Member Email</label><input type="email" id="activateEmail" placeholder="your@email.com" /></div>
+      <div class="form-group"><label>New Password</label><input type="password" id="activatePassword" placeholder="Minimum 6 characters" /></div>
+      <div class="form-group"><label>Confirm Password</label><input type="password" id="activateConfirm" placeholder="Repeat password" /></div>
+      <button class="btn btn-primary" onclick="activateAccount()">Activate Account <i class="fas fa-check-circle"></i></button>
+      <div class="auth-footer"><a onclick="switchAuthView('login')">Back to Sign In</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" class="app-container hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon">V</div>
+      <div class="brand-text">COOP RWANDA<small>Cooperative Management</small></div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <div class="user-block">
+        <div class="user-avatar" id="sidebarAvatar">--</div>
+        <div class="user-details">
+          <div class="name" id="sidebarName">Loading...</div>
+          <div class="role" id="sidebarRole">--</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="globalSearch" placeholder="Search members, loans, transactions..." oninput="handleSearch(this.value)" />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="notification-btn" onclick="toggleNotifications()">
+          <i class="fas fa-bell"></i>
+          <span class="badge-dot" id="notifDot" style="display:none;"></span>
+        </button>
+        <div class="profile-dropdown" onclick="toggleProfileMenu()">
+          <div class="avatar-sm" id="topAvatar">--</div>
+          <div><div class="name-sm" id="topName">Loading...</div><div class="role-sm" id="topRole">--</div></div>
+          <i class="fas fa-chevron-down" style="font-size:10px; color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="dropdown-menu" id="profileMenu">
+      <button onclick="showToast('Profile settings coming soon','info')"><i class="fas fa-user"></i> My Profile</button>
+      <button class="danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+    </div>
+
+    <div class="notification-panel" id="notificationPanel">
+      <div style="padding:14px 16px; border-bottom:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:14px;">Notifications</strong>
+        <button class="btn btn-sm btn-secondary" onclick="markAllRead()">Mark all read</button>
+      </div>
+      <div id="notificationList"></div>
+    </div>
+
+    <div class="page-content" id="pageContent">
+      <div class="flex-center" style="padding:80px 0;"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <h2 id="modalTitle">Modal</h2>
+      <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+import {
+  getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  signOut, onAuthStateChanged, sendPasswordResetEmail, updatePassword
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+import {
+  getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
+  updateDoc, deleteDoc, query, where, orderBy, limit, onSnapshot,
+  serverTimestamp, writeBatch, increment, runTransaction
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+// ============================================================
+// FIREBASE CONFIG
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyCuKTkxWKNBYYEmHRynW-Rfl99-G63eUKY",
+  authDomain: "coop-rwanda.firebaseapp.com",
+  projectId: "coop-rwanda",
+  storageBucket: "coop-rwanda.firebasestorage.app",
+  messagingSenderId: "403118419098",
+  appId: "1:403118419098:web:56a76bb9fa5425968ac323"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// ============================================================
+// GLOBAL STATE
+// ============================================================
+const state = {
+  currentUser: null,
+  userProfile: null,
+  members: [],
+  applications: [],
+  savings: [],
+  shares: [],
+  loans: [],
+  repayments: [],
+  contributions: [],
+  transactions: [],
+  notifications: [],
+  auditLogs: [],
+  announcements: [],
+  inventory: [],
+  settings: {},
+  counters: {},
+  unsubscribers: []
+};
+
+const ROLE_LABELS = {
+  'SUPER_ADMIN': 'Super Admin',
+  'COOPERATIVE_MANAGER': 'Cooperative Manager',
+  'ACCOUNTANT': 'Accountant',
+  'LOAN_OFFICER': 'Loan Officer',
+  'SECRETARY': 'Secretary',
+  'MEMBER': 'Member'
+};
+
+const NAV_ITEMS = {
+  SUPER_ADMIN: [
+    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+    { id: 'applications', label: 'Applications', icon: 'fa-file-signature' },
+    { id: 'members', label: 'Members', icon: 'fa-users' },
+    { id: 'savings', label: 'Savings', icon: 'fa-piggy-bank' },
+    { id: 'shares', label: 'Shares', icon: 'fa-chart-line' },
+    { id: 'loans', label: 'Loans', icon: 'fa-hand-holding-usd' },
+    { id: 'repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
+    { id: 'contributions', label: 'Contributions', icon: 'fa-donate' },
+    { id: 'accounting', label: 'Accounting', icon: 'fa-calculator' },
+    { id: 'inventory', label: 'Inventory', icon: 'fa-boxes' },
+    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' },
+    { id: 'audit', label: 'Audit Logs', icon: 'fa-shield-alt' },
+    { id: 'settings', label: 'Settings', icon: 'fa-cog' }
+  ],
+  COOPERATIVE_MANAGER: [
+    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+    { id: 'members', label: 'Members', icon: 'fa-users' },
+    { id: 'savings', label: 'Savings', icon: 'fa-piggy-bank' },
+    { id: 'loans', label: 'Loans', icon: 'fa-hand-holding-usd' },
+    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' },
+    { id: 'announcements', label: 'Announcements', icon: 'fa-bullhorn' }
+  ],
+  ACCOUNTANT: [
+    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+    { id: 'savings', label: 'Savings', icon: 'fa-piggy-bank' },
+    { id: 'shares', label: 'Shares', icon: 'fa-chart-line' },
+    { id: 'repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
+    { id: 'contributions', label: 'Contributions', icon: 'fa-donate' },
+    { id: 'accounting', label: 'Accounting', icon: 'fa-calculator' },
+    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' }
+  ],
+  LOAN_OFFICER: [
+    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+    { id: 'loans', label: 'Loans', icon: 'fa-hand-holding-usd' },
+    { id: 'repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
+    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' }
+  ],
+  SECRETARY: [
+    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+    { id: 'members', label: 'Members', icon: 'fa-users' },
+    { id: 'applications', label: 'Applications', icon: 'fa-file-signature' },
+    { id: 'announcements', label: 'Announcements', icon: 'fa-bullhorn' }
+  ],
+  MEMBER: [
+    { id: 'dashboard', label: 'My Dashboard', icon: 'fa-chart-pie' },
+    { id: 'profile', label: 'My Profile', icon: 'fa-user' },
+    { id: 'my-savings', label: 'My Savings', icon: 'fa-piggy-bank' },
+    { id: 'my-shares', label: 'My Shares', icon: 'fa-chart-line' },
+    { id: 'my-loans', label: 'My Loans', icon: 'fa-hand-holding-usd' },
+    { id: 'my-repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
+    { id: 'my-contributions', label: 'Contributions', icon: 'fa-donate' },
+    { id: 'transactions', label: 'Transactions', icon: 'fa-exchange-alt' },
+    { id: 'statements', label: 'Statements', icon: 'fa-file-invoice' },
+    { id: 'notifications', label: 'Notifications', icon: 'fa-bell' },
+    { id: 'announcements', label: 'Announcements', icon: 'fa-bullhorn' },
+    { id: 'support', label: 'Support', icon: 'fa-headset' },
+    { id: 'security', label: 'Security', icon: 'fa-lock' }
+  ]
+};
+
+let activeNav = 'dashboard';
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function fmtCurrency(amount) {
+  return (Number(amount) || 0).toLocaleString('en-RW') + ' RWF';
+}
+function fmtDate(d) {
+  if (!d) return '—';
+  const dt = d.toDate ? d.toDate() : new Date(d);
+  return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function fmtDateTime(d) {
+  if (!d) return '—';
+  const dt = d.toDate ? d.toDate() : new Date(d);
+  return dt.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+function sanitize(str) { const d = document.createElement('div'); d.textContent = str || ''; return d.innerHTML; }
+function getInitials(name) {
+  if (!name) return '?';
+  return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function showToast(message, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type === 'error' ? 'error' : type === 'info' ? 'info' : '');
+  const icon = type === 'error' ? 'fa-exclamation-circle' : type === 'info' ? 'fa-info-circle' : 'fa-check-circle';
+  const color = type === 'error' ? '#ef4444' : type === 'info' ? '#0072ff' : '#2ecc71';
+  t.innerHTML = `<i class="fas ${icon}" style="font-size:16px;color:${color};"></i><span>${sanitize(message)}</span>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(60px) scale(0.9)'; t.style.transition = 'all 0.3s ease'; setTimeout(() => t.remove(), 300); }, 3500);
+}
+
+function openModal(title, body, footer) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalFooter').innerHTML = footer || '';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+function setLoading(el, show) {
+  if (show) el.innerHTML = '<div class="flex-center" style="padding:40px 0;"><div class="spinner"></div></div>';
+}
+
+// ============================================================
+// AUTH FLOW
+// ============================================================
+window.switchAuthView = function(view) {
+  ['loginView','registerView','trackView','activationView'].forEach(v => {
+    const el = document.getElementById(v);
+    if (el) el.classList.add('hidden');
+  });
+  const target = document.getElementById(view + 'View');
+  if (target) {
+    target.classList.remove('hidden');
+    target.style.animation = 'none';
+    target.offsetHeight;
+    target.style.animation = 'authCardIn 0.4s ease';
+  }
+};
+
+window.handleLogin = async function() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const remember = document.getElementById('rememberMe').checked;
+  if (!email || !password) return showToast('Please enter email and password', 'error');
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Signing in...';
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    if (remember) {
+      localStorage.setItem('coop_remember', JSON.stringify({ email, password: btoa(password) }));
+    } else {
+      localStorage.removeItem('coop_remember');
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = 'Sign In <i class="fas fa-arrow-right"></i>';
+    let msg = 'Login failed';
+    if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') msg = 'Invalid email or password';
+    else if (err.code === 'auth/wrong-password') msg = 'Incorrect password';
+    else if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Try again later.';
+    showToast(msg, 'error');
+  }
+};
+
+window.handleForgotPassword = async function() {
+  const email = document.getElementById('loginEmail').value.trim();
+  if (!email) return showToast('Enter your email first', 'error');
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showToast('Password reset email sent. Check your inbox.', 'info');
+  } catch (e) {
+    showToast('Could not send reset email. Check the address.', 'error');
+  }
+};
+
+window.handleLogout = async function() {
+  try {
+    await writeAuditLog('LOGOUT', 'User logged out');
+    await signOut(auth);
+  } catch (e) { showToast('Logout failed', 'error'); }
+};
+
+window.activateAccount = function() {
+  showToast('Use "Forgot password" on the login page to set your password after approval.', 'info');
+};
+
+// FIXED: submitRegistration - uses auth instead of registrationAuth
+window.submitRegistration = async function() {
+  const fullName = document.getElementById('regFullName').value.trim();
+  const nationalId = document.getElementById('regNationalId').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const password = document.getElementById('regPassword').value;
+  const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+  if (!fullName || !nationalId || !phone || !email || !password || !confirmPassword) {
+    return showToast('Please fill all required fields.', 'error');
+  }
+  if (password.length < 6) {
+    return showToast('Password must contain at least 6 characters.', 'error');
+  }
+  if (password !== confirmPassword) {
+    return showToast('Passwords do not match.', 'error');
+  }
+
+  const btn = document.getElementById('registerBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Creating account...';
+
+  let registrationCredential = null;
+
+  try {
+    // FIXED: Use 'auth' instead of 'registrationAuth'
+    registrationCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const uid = registrationCredential.user.uid;
+
+    const tracking = 'APP-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    const application = {
+      trackingNumber: tracking,
+      userId: uid,
+      fullName,
+      nationalId,
+      phone,
+      email,
+      gender: document.getElementById('regGender').value,
+      dob: document.getElementById('regDob').value,
+      province: document.getElementById('regProvince').value,
+      district: document.getElementById('regDistrict').value,
+      sector: document.getElementById('regSector').value,
+      cell: document.getElementById('regCell').value,
+      village: document.getElementById('regVillage').value,
+      role: 'MEMBER',
+      status: 'PENDING',
+      submittedAt: serverTimestamp(),
+      approvedBy: null,
+      approvedAt: null,
+      rejectionReason: null
+    };
+
+    await addDoc(collection(db, 'applications'), application);
+
+    // Sign out the registration account so they can't enter until approved
+    await signOut(auth);
+
+    // Reset form
+    ['regFullName','regNationalId','regPhone','regEmail','regPassword','regConfirmPassword',
+     'regDob','regProvince','regDistrict','regSector','regCell','regVillage'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+
+    btn.disabled = false;
+    btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
+
+    openModal(
+      'Registration Successful',
+      `
+        <div style="text-align:center;padding:15px 0;">
+          <i class="fas fa-check-circle" style="font-size:48px;color:#16a34a;margin-bottom:12px;animation: brandPulse 2s infinite;"></i>
+          <h3>Welcome, ${sanitize(fullName)}!</h3>
+          <p class="text-muted text-sm mt-2">
+            Your account has been created successfully.
+            Your application is waiting for Super Admin approval.
+          </p>
+          <div style="background:#f0f9ff;border-radius:12px;padding:16px;margin-top:16px;">
+            <div class="text-sm text-muted">Application Tracking Number</div>
+            <div style="font-size:20px;font-weight:700;color:#0072ff;">${tracking}</div>
+          </div>
+          <p class="text-sm text-muted mt-3">
+            Keep your tracking number. You can log in after your application has been approved.
+          </p>
+        </div>
+      `,
+      `<button class="btn btn-primary" onclick="closeModal();switchAuthView('login');">Back to Login</button>`
+    );
+
+  } catch (err) {
+    console.error('Registration error:', err);
+    if (registrationCredential) {
+      await signOut(auth).catch(() => {});
+    }
+    btn.disabled = false;
+    btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
+
+    let message = err.message || 'Registration failed.';
+    if (err.code === 'auth/email-already-in-use') message = 'This email already has an account. Please sign in instead.';
+    else if (err.code === 'auth/invalid-email') message = 'Please enter a valid email address.';
+    else if (err.code === 'auth/weak-password') message = 'Please choose a stronger password.';
+    else if (err.code === 'permission-denied') message = 'Permission denied. Please check your Firestore security rules.';
+    showToast(message, 'error');
+  }
+};
+
+window.trackApplication = async function() {
+  const tracking = document.getElementById('trackInput').value.trim();
+  if (!tracking) return showToast('Enter a tracking number', 'error');
+  const resultEl = document.getElementById('trackResult');
+  resultEl.innerHTML = '<div class="spinner" style="width:24px;height:24px;"></div>';
+  try {
+    const q = query(collection(db, 'applications'), where('trackingNumber', '==', tracking), limit(1));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      resultEl.innerHTML = '<div class="toast error" style="animation:none;"><i class="fas fa-times-circle"></i> No application found with that tracking number.</div>';
+      return;
+    }
+    const app = snap.docs[0].data();
+    const statusColors = { PENDING: '#fef3c7;color:#92400e', APPROVED: '#d1fae5;color:#065f46', REJECTED: '#fee2e2;color:#991b1b' };
+    resultEl.innerHTML = `
+      <div style="background:#f8fafc;border-radius:12px;padding:16px;">
+        <div style="font-weight:700;margin-bottom:8px;">${sanitize(app.fullName)}</div>
+        <div class="text-sm text-muted mb-2">Tracking: ${sanitize(app.trackingNumber)}</div>
+        <div class="status-badge ${(app.status||'').toLowerCase()}" style="font-size:13px;padding:6px 14px;">${app.status}</div>
+        ${app.status === 'APPROVED' ? '<p class="text-sm text-muted mt-2" style="color:#065f46;">Your application was approved. You can now sign in.</p>' : ''}
+        ${app.status === 'REJECTED' ? `<p class="text-sm mt-2" style="color:#991b1b;">Reason: ${sanitize(app.rejectionReason||'Not specified')}</p>` : ''}
+      </div>
+    `;
+  } catch (e) {
+    resultEl.innerHTML = '<div class="text-sm" style="color:#991b1b;">Error checking status. Try again.</div>';
+  }
+};
+
+// ============================================================
+// FIRESTORE DATA LISTENERS
+// ============================================================
+function clearListeners() {
+  state.unsubscribers.forEach(u => u && u());
+  state.unsubscribers = [];
+}
+
+function attachDataListeners() {
+  clearListeners();
+  const role = state.userProfile.role;
+  const isStaff = role !== 'MEMBER';
+  const memberId = state.userProfile.memberId;
+
+  state.unsubscribers.push(onSnapshot(doc(db, 'settings', 'general'), snap => {
+    state.settings = snap.exists() ? snap.data() : {
+      cooperativeName: 'COOP RWANDA', currency: 'RWF', sharePrice: 1000,
+      loanInterestRate: 12, contributionAmount: 5000
+    };
+  }));
+
+  state.unsubscribers.push(onSnapshot(
+    query(collection(db, 'notifications'), where('userId', '==', state.currentUser.uid), orderBy('createdAt', 'desc'), limit(50)),
+    snap => {
+      state.notifications = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderNotifications();
+      updateNotifDot();
+    }
+  ));
+
+  if (isStaff) {
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'members'), orderBy('createdAt', 'desc')), snap => {
+      state.members = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'members') renderMembers();
+      if (activeNav === 'dashboard') renderPage('dashboard');
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'applications'), orderBy('submittedAt', 'desc')), snap => {
+      state.applications = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'applications') renderApplications();
+      if (activeNav === 'dashboard') renderPage('dashboard');
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'savings'), orderBy('date', 'desc'), limit(200)), snap => {
+      state.savings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'savings') renderSavings();
+      if (activeNav === 'dashboard') renderPage('dashboard');
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'shares'), orderBy('date', 'desc'), limit(200)), snap => {
+      state.shares = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'shares') renderShares();
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'loans'), orderBy('appliedAt', 'desc'), limit(200)), snap => {
+      state.loans = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'loans') renderLoans();
+      if (activeNav === 'dashboard') renderPage('dashboard');
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'repayments'), orderBy('date', 'desc'), limit(200)), snap => {
+      state.repayments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'repayments') renderRepayments();
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'contributions'), orderBy('date', 'desc'), limit(200)), snap => {
+      state.contributions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'contributions') renderContributions();
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'transactions'), orderBy('date', 'desc'), limit(200)), snap => {
+      state.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    }));
+    if (role === 'SUPER_ADMIN') {
+      state.unsubscribers.push(onSnapshot(query(collection(db, 'auditLogs'), orderBy('timestamp', 'desc'), limit(200)), snap => {
+        state.auditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (activeNav === 'audit') renderAuditLogs();
+      }));
+    }
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'announcements'), orderBy('createdAt', 'desc'), limit(50)), snap => {
+      state.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'announcements') renderAnnouncements();
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'inventory'), orderBy('name')), snap => {
+      state.inventory = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'inventory') renderInventory();
+    }));
+  } else {
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'savings'), where('memberId', '==', memberId), orderBy('date', 'desc')), snap => {
+      state.savings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav.startsWith('my-') || activeNav === 'dashboard' || activeNav === 'transactions') renderPage(activeNav);
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'shares'), where('memberId', '==', memberId)), snap => {
+      state.shares = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'my-shares' || activeNav === 'dashboard') renderPage(activeNav);
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'loans'), where('memberId', '==', memberId), orderBy('appliedAt', 'desc')), snap => {
+      state.loans = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'my-loans' || activeNav === 'dashboard') renderPage(activeNav);
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'repayments'), where('memberId', '==', memberId), orderBy('date', 'desc')), snap => {
+      state.repayments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'my-repayments') renderPage(activeNav);
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'contributions'), where('memberId', '==', memberId), orderBy('date', 'desc')), snap => {
+      state.contributions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'my-contributions') renderPage(activeNav);
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'transactions'), where('userId', '==', state.currentUser.uid), orderBy('date', 'desc'), limit(100)), snap => {
+      state.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'transactions') renderPage(activeNav);
+    }));
+    state.unsubscribers.push(onSnapshot(query(collection(db, 'announcements'), orderBy('createdAt', 'desc'), limit(30)), snap => {
+      state.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeNav === 'announcements') renderAnnouncements();
+    }));
+  }
+}
+
+// ============================================================
+// AUTH STATE LISTENER
+// ============================================================
+onAuthStateChanged(auth, async (user) => {
+  clearListeners();
+  if (user) {
+    try {
+      const profileSnap = await getDoc(doc(db, 'users', user.uid));
+      if (!profileSnap.exists()) {
+        showToast('User profile missing. Contact admin.', 'error');
+        await signOut(auth);
+        return;
+      }
+      const profile = profileSnap.data();
+      if (profile.active === false) {
+        showToast('Account suspended. Contact admin.', 'error');
+        await signOut(auth);
+        return;
+      }
+      state.currentUser = user;
+      state.userProfile = { id: user.uid, ...profile };
+      showApp();
+      attachDataListeners();
+      renderSidebar();
+      renderTopbar();
+      activeNav = 'dashboard';
+      renderPage('dashboard');
+    } catch (e) {
+      console.error(e);
+      showToast('Failed to load profile', 'error');
+      await signOut(auth);
+    }
+  } else {
+    state.currentUser = null;
+    state.userProfile = null;
+    showAuth();
+  }
+});
+
+function showAuth() {
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('appScreen').classList.add('hidden');
+  switchAuthView('login');
+  const remembered = localStorage.getItem('coop_remember');
+  if (remembered) {
+    try {
+      const r = JSON.parse(remembered);
+      if (r.email) document.getElementById('loginEmail').value = r.email;
+    } catch(e){}
+  }
+}
+
+function showApp() {
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appScreen').classList.remove('hidden');
+}
+
+// ============================================================
+// SIDEBAR / TOPBAR
+// ============================================================
+window.toggleSidebar = () => document.getElementById('sidebar').classList.toggle('mobile-open');
+window.toggleProfileMenu = () => {
+  document.getElementById('profileMenu').classList.toggle('open');
+  document.getElementById('notificationPanel').classList.remove('open');
+};
+window.toggleNotifications = () => {
+  document.getElementById('notificationPanel').classList.toggle('open');
+  document.getElementById('profileMenu').classList.remove('open');
+  renderNotifications();
+};
+
+function renderSidebar() {
+  const role = state.userProfile.role;
+  const items = NAV_ITEMS[role] || NAV_ITEMS.MEMBER;
+  document.getElementById('sidebarNav').innerHTML = items.map(i => `
+    <button class="nav-item ${i.id === activeNav ? 'active' : ''}" onclick="navigateTo('${i.id}')">
+      <i class="fas ${i.icon}"></i><span class="nav-label">${i.label}</span>
+    </button>
+  `).join('');
+  document.getElementById('sidebarAvatar').textContent = getInitials(state.userProfile.name);
+  document.getElementById('sidebarName').textContent = state.userProfile.name;
+  document.getElementById('sidebarRole').textContent = ROLE_LABELS[role] || role;
+}
+function renderTopbar() {
+  document.getElementById('topAvatar').textContent = getInitials(state.userProfile.name);
+  document.getElementById('topName').textContent = state.userProfile.name;
+  document.getElementById('topRole').textContent = ROLE_LABELS[state.userProfile.role] || state.userProfile.role;
+}
+window.navigateTo = function(section) {
+  activeNav = section;
+  renderSidebar();
+  renderPage(section);
+  document.getElementById('sidebar').classList.remove('mobile-open');
+};
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+function renderNotifications() {
+  const el = document.getElementById('notificationList');
+  if (!state.notifications.length) {
+    el.innerHTML = '<div class="empty-state" style="padding:32px;"><i class="fas fa-bell-slash"></i><p>No notifications</p></div>';
+    return;
+  }
+  el.innerHTML = state.notifications.map(n => `
+    <div class="notif-item ${n.read ? 'read' : 'unread'}" onclick="markNotifRead('${n.id}')">
+      <div class="notif-dot"></div>
+      <div>
+        <div style="font-weight:600;margin-bottom:2px;">${sanitize(n.title)}</div>
+        <div class="text-sm text-muted">${sanitize(n.message)}</div>
+        <div class="notif-time">${fmtDateTime(n.createdAt)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function updateNotifDot() {
+  const unread = state.notifications.filter(n => !n.read).length;
+  document.getElementById('notifDot').style.display = unread > 0 ? 'block' : 'none';
+}
+window.markNotifRead = async function(id) {
+  try { await updateDoc(doc(db, 'notifications', id), { read: true }); } catch(e){}
+};
+window.markAllRead = async function() {
+  const batch = writeBatch(db);
+  state.notifications.filter(n => !n.read).forEach(n => batch.update(doc(db, 'notifications', n.id), { read: true }));
+  await batch.commit();
+  showToast('All marked as read', 'info');
+};
+
+// ============================================================
+// AUDIT LOG
+// ============================================================
+async function writeAuditLog(action, description, ref = '') {
+  if (!state.currentUser) return;
+  try {
+    await addDoc(collection(db, 'auditLogs'), {
+      userId: state.currentUser.uid,
+      user: state.userProfile?.name || state.currentUser.email,
+      action, description, ref,
+      timestamp: serverTimestamp()
+    });
+  } catch(e){ console.warn('Audit failed', e); }
+}
+
+// ============================================================
+// PAGE ROUTER
+// ============================================================
+function renderPage(section) {
+  document.getElementById('notificationPanel').classList.remove('open');
+  document.getElementById('profileMenu').classList.remove('open');
+  const el = document.getElementById('pageContent');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = 'fadeIn 0.4s ease';
+  try {
+    switch (section) {
+      case 'dashboard': return renderDashboard();
+      case 'applications': return renderApplications();
+      case 'members': return renderMembers();
+      case 'savings': return renderSavings();
+      case 'shares': return renderShares();
+      case 'loans': return renderLoans();
+      case 'repayments': return renderRepayments();
+      case 'contributions': return renderContributions();
+      case 'accounting': return renderAccounting();
+      case 'inventory': return renderInventory();
+      case 'reports': return renderReports();
+      case 'audit': return renderAuditLogs();
+      case 'settings': return renderSettings();
+      case 'announcements': return renderAnnouncements();
+      case 'profile': return renderProfile();
+      case 'my-savings': return renderMySavings();
+      case 'my-shares': return renderMyShares();
+      case 'my-loans': return renderMyLoans();
+      case 'my-repayments': return renderMyRepayments();
+      case 'my-contributions': return renderMyContributions();
+      case 'transactions': return renderTransactions();
+      case 'statements': return renderStatements();
+      case 'notifications': return renderNotificationsPage();
+      case 'support': return renderSupport();
+      case 'security': return renderSecurity();
+      default: el.innerHTML = '<div class="empty-state"><i class="fas fa-tools"></i><p>Section under construction</p></div>';
+    }
+  } catch (e) {
+    console.error('Render error:', e);
+    el.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading section</p></div>';
+  }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  if (state.userProfile.role === 'MEMBER') return renderMemberDashboard();
+  return renderAdminDashboard();
+}
+
+function renderAdminDashboard() {
+  const totalMembers = state.members.length;
+  const activeMembers = state.members.filter(m => m.status === 'ACTIVE').length;
+  const pendingApps = state.applications.filter(a => a.status === 'PENDING').length;
+  const totalSavings = state.savings.filter(s => s.type === 'DEPOSIT').reduce((a,b) => a + (b.amount||0), 0) -
+                       state.savings.filter(s => s.type === 'WITHDRAWAL').reduce((a,b) => a + (b.amount||0), 0);
+  const totalShares = state.shares.reduce((a,b) => a + (b.quantity * b.price), 0);
+  const activeLoans = state.loans.filter(l => ['APPROVED','ACTIVE','DISBURSED'].includes(l.status));
+  const outstanding = activeLoans.reduce((a,l) => {
+    const paid = state.repayments.filter(r => r.loanId === l.id).reduce((x,y) => x + y.amount, 0);
+    return a + Math.max(0, l.amount - paid);
+  }, 0);
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-users"></i></div><div class="kpi-label">Total Members</div><div class="kpi-value">${totalMembers}</div><div class="kpi-sub">${activeMembers} active</div></div>
+      <div class="kpi-card"><div class="kpi-icon purple"><i class="fas fa-file-signature"></i></div><div class="kpi-label">Pending Applications</div><div class="kpi-value">${pendingApps}</div><div class="kpi-sub">Awaiting review</div></div>
+      <div class="kpi-card"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Total Savings</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalSavings)}</div><div class="kpi-sub">Net deposits</div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><i class="fas fa-chart-line"></i></div><div class="kpi-label">Total Shares</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalShares)}</div><div class="kpi-sub">Share capital</div></div>
+      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Active Loans</div><div class="kpi-value">${activeLoans.length}</div><div class="kpi-sub">Outstanding: ${fmtCurrency(outstanding)}</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card"><h3>Membership Growth</h3><div class="chart-container"><canvas id="chartMembership"></canvas></div></div>
+      <div class="chart-card"><h3>Monthly Savings</h3><div class="chart-container"><canvas id="chartSavings"></canvas></div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card"><h3>Loan Status Distribution</h3><div class="chart-container"><canvas id="chartLoans"></canvas></div></div>
+      <div class="chart-card"><h3>Recent Activity</h3>
+        <div class="table-scroll"><table><thead><tr><th>Action</th><th>Description</th></tr></thead><tbody>
+        ${state.auditLogs.slice(0,5).map(l => `<tr><td><span class="tag">${l.action}</span></td><td class="text-sm">${sanitize(l.description)}</td></tr>`).join('') || '<tr><td colspan="2" class="empty-state">No activity</td></tr>'}
+        </tbody></table></div>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    drawChart('chartMembership', 'bar', ['Jan','Feb','Mar','Apr','May','Jun'], [0,0,0,0,0,totalMembers], 'Members');
+    drawChart('chartSavings', 'line', ['Jan','Feb','Mar','Apr','May','Jun'], [0,0,0,0,0,totalSavings], 'Savings');
+    const loanCounts = {};
+    state.loans.forEach(l => { loanCounts[l.status] = (loanCounts[l.status]||0)+1; });
+    drawChart('chartLoans', 'doughnut', Object.keys(loanCounts), Object.values(loanCounts), 'Loans');
+  }, 100);
+}
+
+function renderMemberDashboard() {
+  const memberId = state.userProfile.memberId;
+  const totalSavings = state.savings.filter(s => s.type === 'DEPOSIT').reduce((a,b) => a + b.amount, 0) -
+                       state.savings.filter(s => s.type === 'WITHDRAWAL').reduce((a,b) => a + b.amount, 0);
+  const sharesVal = state.shares.reduce((a,b) => a + (b.quantity * b.price), 0);
+  const outstanding = state.loans.filter(l => ['APPROVED','ACTIVE','DISBURSED'].includes(l.status)).reduce((a,l) => {
+    const paid = state.repayments.filter(r => r.loanId === l.id).reduce((x,y) => x + y.amount, 0);
+    return a + Math.max(0, l.amount - paid);
+  }, 0);
+  const contribs = state.contributions.filter(c => c.status === 'PAID').reduce((a,b) => a + b.amount, 0);
+
+  document.getElementById('pageContent').innerHTML = `
+    <div style="margin-bottom:24px;">
+      <h2 style="font-size:22px;font-weight:700;">Welcome, ${sanitize(state.userProfile.name)}</h2>
+      <p class="text-muted text-sm">Member ID: ${memberId || '—'}</p>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Total Savings</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalSavings)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><i class="fas fa-chart-line"></i></div><div class="kpi-label">Total Shares</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(sharesVal)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon purple"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Outstanding Loan</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(outstanding)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-donate"></i></div><div class="kpi-label">Contributions</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(contribs)}</div></div>
+    </div>
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Recent Transactions</h3></div>
+      <div class="table-scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead><tbody>
+        ${state.transactions.slice(0,5).map(t => `<tr><td>${fmtDate(t.date)}</td><td><span class="tag">${t.type}</span></td><td>${sanitize(t.description)}</td><td>${fmtCurrency(t.amount)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty-state">No transactions yet</td></tr>'}
+      </tbody></table></div>
+    </div>
+  `;
+}
+
+function drawChart(id, type, labels, data, label) {
+  const canvas = document.getElementById(id);
+  if (!canvas || !labels.length) return;
+  if (canvas._chartInstance) canvas._chartInstance.destroy();
+  const colors = ['#0072ff','#00c6ff','#8a2be2','#2ecc71','#f59e0b','#ef4444'];
+  canvas._chartInstance = new Chart(canvas.getContext('2d'), {
+    type,
+    data: { labels, datasets: [{ label, data,
+      backgroundColor: type === 'doughnut' ? colors.slice(0, labels.length) : colors[0] + '33',
+      borderColor: colors[0], borderWidth: type === 'doughnut' ? 0 : 2,
+      tension: 0.3, fill: type === 'line', pointBackgroundColor: colors[0]
+    }]},
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: type === 'doughnut', position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+      scales: type === 'doughnut' ? {} : {
+        y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ============================================================
+// APPLICATIONS
+// ============================================================
+function renderApplications() {
+  const apps = state.applications;
+  document.getElementById('pageContent').innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Total</div><div class="kpi-value">${apps.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending</div><div class="kpi-value" style="color:#92400e;">${apps.filter(a=>a.status==='PENDING').length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Approved</div><div class="kpi-value" style="color:#065f46;">${apps.filter(a=>a.status==='APPROVED').length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Rejected</div><div class="kpi-value" style="color:#991b1b;">${apps.filter(a=>a.status==='REJECTED').length}</div></div>
+    </div>
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Member Applications</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Tracking</th><th>Name</th><th>Phone</th><th>Email</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${apps.length === 0 ? '<tr><td colspan="7" class="empty-state">No applications</td></tr>' :
+            apps.map(a => `<tr>
+              <td><strong>${a.trackingNumber}</strong></td>
+              <td>${sanitize(a.fullName)}</td>
+              <td>${sanitize(a.phone)}</td>
+              <td>${sanitize(a.email)}</td>
+              <td class="text-sm">${fmtDate(a.submittedAt)}</td>
+              <td><span class="status-badge ${a.status.toLowerCase()}">${a.status}</span></td>
+              <td>
+                ${a.status === 'PENDING' ? `
+                  <button class="btn btn-sm btn-primary" onclick="approveApplication('${a.id}')" title="Approve"><i class="fas fa-check"></i></button>
+                  <button class="btn btn-sm btn-danger" onclick="openRejectModal('${a.id}')" title="Reject"><i class="fas fa-times"></i></button>
+                ` : '<span class="text-sm text-muted">Processed</span>'}
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+window.approveApplication = async function(id) {
+  const currentUser = auth.currentUser;
+  if (!currentUser) return showToast('Please sign in again.', 'error');
+  if (state.userProfile?.role !== 'SUPER_ADMIN') {
+    return showToast('Only Super Admin can approve applications.', 'error');
+  }
+
+  try {
+    const appRef = doc(db, 'applications', id);
+    const counterRef = doc(db, 'counters', 'members');
+
+    const result = await runTransaction(db, async (transaction) => {
+      const appSnap = await transaction.get(appRef);
+      if (!appSnap.exists()) throw new Error('Application not found.');
+      const app = appSnap.data();
+      if (app.status !== 'PENDING') throw new Error('This application has already been processed.');
+      if (!app.email || !app.fullName) throw new Error('Application is missing required information.');
+
+      const counterSnap = await transaction.get(counterRef);
+      const nextNum = counterSnap.exists() ? Number(counterSnap.data().value || 1000) + 1 : 1001;
+      const memberId = 'MEM-' + nextNum;
+      const memberRef = doc(db, 'members', memberId);
+
+      transaction.set(memberRef, {
+        memberId: memberId,
+        fullName: app.fullName,
+        nationalId: app.nationalId || '',
+        phone: app.phone || '',
+        email: app.email.toLowerCase(),
+        gender: app.gender || '',
+        dob: app.dob || '',
+        province: app.province || '',
+        district: app.district || '',
+        sector: app.sector || '',
+        cell: app.cell || '',
+        village: app.village || '',
+        status: 'ACTIVE',
+        userId: app.userId || null,
+        createdAt: serverTimestamp(),
+        regDate: todayISO(),
+        approvedBy: currentUser.uid,
+        approvedByName: state.userProfile?.name || currentUser.email || 'Super Admin',
+        approvedAt: serverTimestamp()
+      });
+
+      transaction.set(counterRef, { value: nextNum });
+
+      transaction.update(appRef, {
+        status: 'APPROVED',
+        approvedBy: currentUser.uid,
+        approvedByName: state.userProfile?.name || currentUser.email || 'Super Admin',
+        approvedAt: serverTimestamp(),
+        memberId: memberId
+      });
+
+      return memberId;
+    });
+
+    // Create user profile document so the member can log in
+    const appDoc = await getDoc(appRef);
+    const appData = appDoc.data();
+    if (appData.userId) {
+      await setDoc(doc(db, 'users', appData.userId), {
+        email: appData.email.toLowerCase(),
+        name: appData.fullName,
+        role: 'MEMBER',
+        memberId: result,
+        active: true,
+        createdAt: serverTimestamp()
+      }, { merge: true });
+
+      await addDoc(collection(db, 'notifications'), {
+        userId: appData.userId,
+        title: 'Application Approved',
+        message: `Your application has been approved. Your Member ID is ${result}. You can now sign in.`,
+        type: 'SUCCESS',
+        read: false,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    await writeAuditLog('APPROVE_MEMBER', `Approved application ${id} → ${result}`, id);
+    showToast(`Application approved. Member ID: ${result}`, 'success');
+  } catch (e) {
+    console.error('Approval error:', e);
+    showToast(e.message || 'Approval failed.', 'error');
+  }
+};
+
+window.openRejectModal = function(id) {
+  openModal('Reject Application', `
+    <p class="text-sm text-muted mb-4">Please provide a reason for rejection.</p>
+    <div class="form-group"><label>Reason *</label><textarea id="rejectReason" placeholder="Incomplete documentation..."></textarea></div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmReject('${id}')">Reject</button>`);
+};
+
+window.confirmReject = async function(id) {
+  const reason = document.getElementById('rejectReason').value.trim();
+  if (!reason) return showToast('Reason required', 'error');
+  try {
+    await updateDoc(doc(db, 'applications', id), {
+      status: 'REJECTED', rejectionReason: reason,
+      approvedBy: state.userProfile.name, approvedAt: serverTimestamp()
+    });
+    await writeAuditLog('REJECT_MEMBER', `Rejected ${id}: ${reason}`, id);
+    closeModal();
+    showToast('Application rejected', 'info');
+  } catch (e) { showToast('Failed', 'error'); }
+};
+
+// ============================================================
+// MEMBERS
+// ============================================================
+function renderMembers() {
+  const members = state.members;
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Members (${members.length})</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Member ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Status</th><th>Joined</th></tr></thead>
+        <tbody>
+          ${members.length === 0 ? '<tr><td colspan="6" class="empty-state">No members</td></tr>' :
+            members.map(m => `<tr>
+              <td><strong>${m.memberId || m.id}</strong></td>
+              <td>${sanitize(m.fullName || m.name)}</td>
+              <td>${sanitize(m.phone)}</td>
+              <td>${sanitize(m.email)}</td>
+              <td><span class="status-badge ${(m.status||'').toLowerCase()}">${m.status}</span></td>
+              <td class="text-sm">${fmtDate(m.createdAt || m.regDate)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+// ============================================================
+// SAVINGS / SHARES / LOANS — STAFF
+// ============================================================
+function renderSavings() {
+  const canRecord = ['SUPER_ADMIN','ACCOUNTANT','COOPERATIVE_MANAGER'].includes(state.userProfile.role);
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header">
+        <h3>Savings Transactions</h3>
+        ${canRecord ? '<button class="btn btn-primary btn-sm" onclick="openSavingsModal()"><i class="fas fa-plus"></i> Record Savings</button>' : ''}
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>ID</th><th>Member</th><th>Type</th><th>Amount</th><th>Date</th><th>Description</th></tr></thead>
+        <tbody>
+          ${state.savings.length === 0 ? '<tr><td colspan="6" class="empty-state">No savings records</td></tr>' :
+            state.savings.slice(0,100).map(s => `<tr>
+              <td class="text-sm">${s.id.slice(0,8)}</td>
+              <td>${sanitize(s.memberName || s.memberId)}</td>
+              <td><span class="status-badge ${s.type === 'DEPOSIT' ? 'approved' : 'pending'}">${s.type}</span></td>
+              <td><strong>${fmtCurrency(s.amount)}</strong></td>
+              <td class="text-sm">${fmtDate(s.date)}</td>
+              <td class="text-sm">${sanitize(s.description || '')}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+window.openSavingsModal = function() {
+  openModal('Record Savings', `
+    <div class="form-group"><label>Member *</label>
+      <select id="savMember">${state.members.map(m => `<option value="${m.id}">${sanitize(m.fullName)} (${m.memberId})</option>`).join('')}</select>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Type *</label><select id="savType"><option value="DEPOSIT">Deposit</option><option value="WITHDRAWAL">Withdrawal</option></select></div>
+      <div class="form-group"><label>Amount (RWF) *</label><input type="number" id="savAmount" min="1" /></div>
+    </div>
+    <div class="form-group"><label>Date *</label><input type="date" id="savDate" value="${todayISO()}" /></div>
+    <div class="form-group"><label>Description</label><input type="text" id="savDesc" placeholder="Monthly savings" /></div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitSavings()">Save</button>`);
+};
+
+window.submitSavings = async function() {
+  const memberId = document.getElementById('savMember').value;
+  const type = document.getElementById('savType').value;
+  const amount = Number(document.getElementById('savAmount').value);
+  const date = document.getElementById('savDate').value;
+  const desc = document.getElementById('savDesc').value;
+  if (!amount || amount <= 0) return showToast('Invalid amount', 'error');
+  try {
+    const member = state.members.find(m => m.id === memberId);
+    await addDoc(collection(db, 'savings'), {
+      memberId, memberName: member?.fullName || '',
+      userId: member?.userId || null,
+      type, amount, date, description: desc,
+      recordedBy: state.userProfile.name, createdAt: serverTimestamp()
+    });
+    await addDoc(collection(db, 'transactions'), {
+      memberId, userId: member?.userId || null,
+      type: type === 'DEPOSIT' ? 'SAVINGS_DEPOSIT' : 'SAVINGS_WITHDRAWAL',
+      amount, date, description: desc || `${type} recorded`,
+      recordedBy: state.userProfile.name, createdAt: serverTimestamp()
+    });
+    if (member?.userId) {
+      await addDoc(collection(db, 'notifications'), {
+        userId: member.userId,
+        title: 'Savings recorded',
+        message: `${type} of ${fmtCurrency(amount)} recorded.`,
+        type: 'SUCCESS', read: false, createdAt: serverTimestamp()
+      });
+    }
+    await writeAuditLog('RECORD_SAVINGS', `${type} ${fmtCurrency(amount)} for ${member?.fullName || memberId}`, memberId);
+    closeModal();
+    showToast('Savings recorded');
+  } catch (e) { showToast('Failed: ' + e.message, 'error'); }
+};
+
+function renderShares() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Share Capital</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>ID</th><th>Member</th><th>Quantity</th><th>Price</th><th>Total</th><th>Date</th></tr></thead>
+        <tbody>
+          ${state.shares.length === 0 ? '<tr><td colspan="6" class="empty-state">No shares</td></tr>' :
+            state.shares.map(s => `<tr>
+              <td class="text-sm">${s.id.slice(0,8)}</td>
+              <td>${sanitize(s.memberName || s.memberId)}</td>
+              <td>${s.quantity}</td>
+              <td>${fmtCurrency(s.price)}</td>
+              <td><strong>${fmtCurrency(s.quantity * s.price)}</strong></td>
+              <td class="text-sm">${fmtDate(s.date)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+function renderLoans() {
+  const canApprove = ['SUPER_ADMIN','LOAN_OFFICER','COOPERATIVE_MANAGER'].includes(state.userProfile.role);
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Loan Applications</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Purpose</th><th>Period</th><th>Status</th><th>Applied</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${state.loans.length === 0 ? '<tr><td colspan="8" class="empty-state">No loans</td></tr>' :
+            state.loans.map(l => `<tr>
+              <td class="text-sm">${l.id.slice(0,8)}</td>
+              <td>${sanitize(l.memberName || l.memberId)}</td>
+              <td><strong>${fmtCurrency(l.amount)}</strong></td>
+              <td>${sanitize(l.purpose)}</td>
+              <td>${l.repaymentPeriod}m</td>
+              <td><span class="status-badge ${(l.status||'').toLowerCase().replace('_','-')}">${l.status}</span></td>
+              <td class="text-sm">${fmtDate(l.appliedAt)}</td>
+              <td>
+                ${canApprove && l.status === 'PENDING' ? `
+                  <button class="btn btn-sm btn-primary" onclick="approveLoan('${l.id}')"><i class="fas fa-check"></i></button>
+                  <button class="btn btn-sm btn-danger" onclick="rejectLoan('${l.id}')"><i class="fas fa-times"></i></button>
+                ` : ''}
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+window.approveLoan = async function(id) {
+  try {
+    await updateDoc(doc(db, 'loans', id), {
+      status: 'APPROVED', approvedAt: serverTimestamp(),
+      approvedBy: state.userProfile.name
+    });
+    await writeAuditLog('APPROVE_LOAN', `Loan ${id} approved`, id);
+    showToast('Loan approved');
+  } catch (e) { showToast('Failed', 'error'); }
+};
+window.rejectLoan = async function(id) {
+  try {
+    await updateDoc(doc(db, 'loans', id), {
+      status: 'REJECTED', approvedAt: serverTimestamp(),
+      approvedBy: state.userProfile.name
+    });
+    showToast('Loan rejected', 'info');
+  } catch (e) { showToast('Failed', 'error'); }
+};
+
+function renderRepayments() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Repayments</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>ID</th><th>Loan</th><th>Member</th><th>Amount</th><th>Date</th></tr></thead>
+        <tbody>
+          ${state.repayments.length === 0 ? '<tr><td colspan="5" class="empty-state">No repayments</td></tr>' :
+            state.repayments.map(r => `<tr>
+              <td class="text-sm">${r.id.slice(0,8)}</td>
+              <td class="text-sm">${(r.loanId||'').slice(0,8)}</td>
+              <td>${sanitize(r.memberName || r.memberId)}</td>
+              <td><strong>${fmtCurrency(r.amount)}</strong></td>
+              <td class="text-sm">${fmtDate(r.date)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+function renderContributions() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Contributions</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Type</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+          ${state.contributions.length === 0 ? '<tr><td colspan="6" class="empty-state">No contributions</td></tr>' :
+            state.contributions.map(c => `<tr>
+              <td class="text-sm">${c.id.slice(0,8)}</td>
+              <td>${sanitize(c.memberName || c.memberId)}</td>
+              <td>${fmtCurrency(c.amount)}</td>
+              <td>${sanitize(c.type)}</td>
+              <td><span class="status-badge ${(c.status||'').toLowerCase()}">${c.status}</span></td>
+              <td class="text-sm">${fmtDate(c.date)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+// ============================================================
+// ACCOUNTING / REPORTS / AUDIT / SETTINGS / ANNOUNCEMENTS
+// ============================================================
+function renderAccounting() {
+  const totalSavings = state.savings.filter(s=>s.type==='DEPOSIT').reduce((a,b)=>a+b.amount,0) - state.savings.filter(s=>s.type==='WITHDRAWAL').reduce((a,b)=>a+b.amount,0);
+  const totalShares = state.shares.reduce((a,b)=>a+b.quantity*b.price,0);
+  const totalLoansOut = state.loans.filter(l=>['APPROVED','ACTIVE','DISBURSED'].includes(l.status)).reduce((a,l)=>a+l.amount,0);
+  const totalRepayments = state.repayments.reduce((a,b)=>a+b.amount,0);
+  document.getElementById('pageContent').innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Total Savings</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalSavings)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Share Capital</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalShares)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Loans Disbursed</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalLoansOut)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Repayments Received</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalRepayments)}</div></div>
+    </div>
+    <div class="table-wrapper"><div class="table-header"><h3>Chart of Accounts (Summary)</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Account</th><th>Type</th><th>Balance</th></tr></thead>
+        <tbody>
+          <tr><td>Member Savings</td><td>Liability</td><td>${fmtCurrency(totalSavings)}</td></tr>
+          <tr><td>Share Capital</td><td>Equity</td><td>${fmtCurrency(totalShares)}</td></tr>
+          <tr><td>Loans Receivable</td><td>Asset</td><td>${fmtCurrency(totalLoansOut - totalRepayments)}</td></tr>
+          <tr><td>Interest Income</td><td>Income</td><td>${fmtCurrency(0)}</td></tr>
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+function renderReports() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('members')"><div class="kpi-icon blue"><i class="fas fa-users"></i></div><div class="kpi-label">Member Report</div><div class="kpi-sub">Download CSV</div></div>
+      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('savings')"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Savings Report</div><div class="kpi-sub">Download CSV</div></div>
+      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('loans')"><div class="kpi-icon purple"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Loans Report</div><div class="kpi-sub">Download CSV</div></div>
+    </div>`;
+}
+
+window.exportCSV = function(type) {
+  let rows = [], filename = '';
+  if (type === 'members') {
+    rows = [['Member ID','Name','Phone','Email','Status']];
+    state.members.forEach(m => rows.push([m.memberId,m.fullName,m.phone,m.email,m.status]));
+    filename = 'members.csv';
+  } else if (type === 'savings') {
+    rows = [['Member','Type','Amount','Date']];
+    state.savings.forEach(s => rows.push([s.memberName,s.type,s.amount,s.date]));
+    filename = 'savings.csv';
+  } else if (type === 'loans') {
+    rows = [['Member','Amount','Purpose','Status','Applied']];
+    state.loans.forEach(l => rows.push([l.memberName,l.amount,l.purpose,l.status,l.appliedAt]));
+    filename = 'loans.csv';
+  }
+  const csv = rows.map(r => r.map(c => `"${(c??'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+};
+
+function renderAuditLogs() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Audit Logs</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Description</th><th>Ref</th></tr></thead>
+        <tbody>
+          ${state.auditLogs.length === 0 ? '<tr><td colspan="5" class="empty-state">No logs</td></tr>' :
+            state.auditLogs.map(l => `<tr>
+              <td class="text-sm">${fmtDateTime(l.timestamp)}</td>
+              <td>${sanitize(l.user)}</td>
+              <td><span class="tag">${l.action}</span></td>
+              <td class="text-sm">${sanitize(l.description)}</td>
+              <td class="text-sm">${sanitize(l.ref || '—')}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+function renderSettings() {
+  const s = state.settings;
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Cooperative Settings</h3></div>
+      <div style="padding:22px;">
+        <div class="form-row">
+          <div class="form-group"><label>Cooperative Name</label><input id="setName" value="${sanitize(s.cooperativeName||'COOP RWANDA')}" /></div>
+          <div class="form-group"><label>Currency</label><input id="setCurrency" value="${sanitize(s.currency||'RWF')}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Share Price</label><input type="number" id="setSharePrice" value="${s.sharePrice||1000}" /></div>
+          <div class="form-group"><label>Loan Interest Rate (%)</label><input type="number" id="setInterest" value="${s.loanInterestRate||12}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Monthly Contribution</label><input type="number" id="setContrib" value="${s.contributionAmount||5000}" /></div>
+          <div class="form-group"><label>Address</label><input id="setAddress" value="${sanitize(s.address||'')}" /></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+      </div>
+    </div>`;
+}
+
+window.saveSettings = async function() {
+  try {
+    await setDoc(doc(db, 'settings', 'general'), {
+      cooperativeName: document.getElementById('setName').value,
+      currency: document.getElementById('setCurrency').value,
+      sharePrice: Number(document.getElementById('setSharePrice').value),
+      loanInterestRate: Number(document.getElementById('setInterest').value),
+      contributionAmount: Number(document.getElementById('setContrib').value),
+      address: document.getElementById('setAddress').value,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    showToast('Settings saved');
+  } catch (e) { showToast('Failed', 'error'); }
+};
+
+function renderAnnouncements() {
+  const canPost = ['SUPER_ADMIN','COOPERATIVE_MANAGER','SECRETARY'].includes(state.userProfile.role);
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header">
+        <h3>Announcements</h3>
+        ${canPost ? '<button class="btn btn-primary btn-sm" onclick="openAnnouncementModal()"><i class="fas fa-plus"></i> New</button>' : ''}
+      </div>
+      <div style="padding:16px;">
+        ${state.announcements.length === 0 ? '<div class="empty-state"><i class="fas fa-bullhorn"></i><p>No announcements</p></div>' :
+          state.announcements.map(a => `
+            <div style="border:1px solid var(--border-light);border-radius:12px;padding:14px;margin-bottom:10px;transition:var(--transition);" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.06)'" onmouseout="this.style.boxShadow='none'">
+              <div style="font-weight:600;">${sanitize(a.title)}</div>
+              <div class="text-sm text-muted" style="margin-top:4px;">${sanitize(a.body)}</div>
+              <div class="text-sm text-muted" style="margin-top:6px;font-size:11px;">${fmtDateTime(a.createdAt)} · ${sanitize(a.author||'')}</div>
+            </div>
+          `).join('')}
+      </div>
+    </div>`;
+}
+
+window.openAnnouncementModal = function() {
+  openModal('New Announcement', `
+    <div class="form-group"><label>Title *</label><input id="annTitle" /></div>
+    <div class="form-group"><label>Body *</label><textarea id="annBody" rows="4"></textarea></div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitAnnouncement()">Post</button>`);
+};
+
+window.submitAnnouncement = async function() {
+  const title = document.getElementById('annTitle').value.trim();
+  const body = document.getElementById('annBody').value.trim();
+  if (!title || !body) return showToast('Title and body required', 'error');
+  try {
+    await addDoc(collection(db, 'announcements'), {
+      title, body, author: state.userProfile.name,
+      authorId: state.currentUser.uid, createdAt: serverTimestamp()
+    });
+    closeModal();
+    showToast('Posted');
+  } catch (e) { showToast('Failed', 'error'); }
+};
+
+// ============================================================
+// INVENTORY
+// ============================================================
+function renderInventory() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>Inventory</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Name</th><th>Quantity</th><th>Unit Price</th><th>Total Value</th></tr></thead>
+        <tbody>
+          ${state.inventory.length === 0 ? '<tr><td colspan="4" class="empty-state">No inventory items</td></tr>' :
+            state.inventory.map(i => `<tr>
+              <td>${sanitize(i.name)}</td>
+              <td>${i.quantity || 0}</td>
+              <td>${fmtCurrency(i.unitPrice || 0)}</td>
+              <td><strong>${fmtCurrency((i.quantity||0) * (i.unitPrice||0))}</strong></td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+// ============================================================
+// MEMBER PAGES
+// ============================================================
+function renderProfile() {
+  const p = state.userProfile;
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>My Profile</h3></div>
+      <div style="padding:22px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px;">
+          <div><span class="text-muted">Name</span><br/><strong>${sanitize(p.name)}</strong></div>
+          <div><span class="text-muted">Email</span><br/><strong>${sanitize(p.email)}</strong></div>
+          <div><span class="text-muted">Member ID</span><br/><strong>${p.memberId || '—'}</strong></div>
+          <div><span class="text-muted">Role</span><br/><strong>${ROLE_LABELS[p.role] || p.role}</strong></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderMySavings() {
+  const total = state.savings.filter(s=>s.type==='DEPOSIT').reduce((a,b)=>a+b.amount,0) - state.savings.filter(s=>s.type==='WITHDRAWAL').reduce((a,b)=>a+b.amount,0);
+  document.getElementById('pageContent').innerHTML = `
+    <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Total Savings</div><div class="kpi-value">${fmtCurrency(total)}</div></div></div>
+    <div class="table-wrapper"><div class="table-header"><h3>My Savings</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead>
+        <tbody>${state.savings.length===0?'<tr><td colspan="4" class="empty-state">No savings yet</td></tr>':
+          state.savings.map(s=>`<tr><td>${fmtDate(s.date)}</td><td><span class="status-badge ${s.type==='DEPOSIT'?'approved':'pending'}">${s.type}</span></td><td>${fmtCurrency(s.amount)}</td><td>${sanitize(s.description||'')}</td></tr>`).join('')}</tbody>
+      </table></div></div>`;
+}
+
+function renderMyShares() {
+  const total = state.shares.reduce((a,b)=>a+b.quantity*b.price,0);
+  document.getElementById('pageContent').innerHTML = `
+    <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Share Value</div><div class="kpi-value">${fmtCurrency(total)}</div></div></div>
+    <div class="table-wrapper"><div class="table-header"><h3>My Shares</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Date</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead>
+        <tbody>${state.shares.length===0?'<tr><td colspan="4" class="empty-state">No shares</td></tr>':
+          state.shares.map(s=>`<tr><td>${fmtDate(s.date)}</td><td>${s.quantity}</td><td>${fmtCurrency(s.price)}</td><td>${fmtCurrency(s.quantity*s.price)}</td></tr>`).join('')}</tbody>
+      </table></div></div>`;
+}
+
+function renderMyLoans() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper">
+      <div class="table-header"><h3>My Loans</h3>
+        <button class="btn btn-primary btn-sm" onclick="openLoanRequestModal()"><i class="fas fa-plus"></i> Request Loan</button>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Amount</th><th>Purpose</th><th>Period</th><th>Interest</th><th>Status</th><th>Applied</th></tr></thead>
+        <tbody>${state.loans.length===0?'<tr><td colspan="6" class="empty-state">No loans</td></tr>':
+          state.loans.map(l=>`<tr>
+            <td>${fmtCurrency(l.amount)}</td><td>${sanitize(l.purpose)}</td><td>${l.repaymentPeriod}m</td><td>${l.interestRate||state.settings.loanInterestRate}%</td>
+            <td><span class="status-badge ${(l.status||'').toLowerCase()}">${l.status}</span></td>
+            <td class="text-sm">${fmtDate(l.appliedAt)}</td>
+          </tr>`).join('')}</tbody>
+      </table></div></div>`;
+}
+
+window.openLoanRequestModal = function() {
+  openModal('Request Loan', `
+    <div class="form-group"><label>Amount (RWF) *</label><input type="number" id="loanAmt" min="1000" /></div>
+    <div class="form-group"><label>Purpose *</label><input id="loanPurpose" placeholder="Business expansion" /></div>
+    <div class="form-row">
+      <div class="form-group"><label>Repayment Period (months) *</label><input type="number" id="loanPeriod" value="6" min="1" /></div>
+      <div class="form-group"><label>Interest Rate (%)</label><input type="number" id="loanRate" value="${state.settings.loanInterestRate||12}" /></div>
+    </div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitLoanRequest()">Submit</button>`);
+};
+
+window.submitLoanRequest = async function() {
+  const amount = Number(document.getElementById('loanAmt').value);
+  const purpose = document.getElementById('loanPurpose').value.trim();
+  const period = Number(document.getElementById('loanPeriod').value);
+  const rate = Number(document.getElementById('loanRate').value);
+  if (!amount || !purpose || !period) return showToast('Fill all required fields', 'error');
+  try {
+    await addDoc(collection(db, 'loans'), {
+      memberId: state.userProfile.memberId,
+      memberName: state.userProfile.name,
+      userId: state.currentUser.uid,
+      amount, purpose, repaymentPeriod: period, interestRate: rate,
+      status: 'PENDING', appliedAt: serverTimestamp(), approvedAt: null,
+      disbursedAt: null, recommendedBy: null
+    });
+    await writeAuditLog('LOAN_REQUEST', `Requested ${fmtCurrency(amount)}`, state.userProfile.memberId);
+    closeModal();
+    showToast('Loan request submitted');
+  } catch (e) { showToast('Failed', 'error'); }
+};
+
+function renderMyRepayments() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>My Repayments</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Date</th><th>Loan</th><th>Amount</th></tr></thead>
+        <tbody>${state.repayments.length===0?'<tr><td colspan="3" class="empty-state">No repayments</td></tr>':
+          state.repayments.map(r=>`<tr><td>${fmtDate(r.date)}</td><td class="text-sm">${(r.loanId||'').slice(0,8)}</td><td>${fmtCurrency(r.amount)}</td></tr>`).join('')}</tbody>
+      </table></div></div>`;
+}
+
+function renderMyContributions() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>My Contributions</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Date</th><th>Amount</th><th>Type</th><th>Status</th></tr></thead>
+        <tbody>${state.contributions.length===0?'<tr><td colspan="4" class="empty-state">No contributions</td></tr>':
+          state.contributions.map(c=>`<tr><td>${fmtDate(c.date)}</td><td>${fmtCurrency(c.amount)}</td><td>${sanitize(c.type)}</td><td><span class="status-badge ${(c.status||'').toLowerCase()}">${c.status}</span></td></tr>`).join('')}</tbody>
+      </table></div></div>`;
+}
+
+function renderTransactions() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>My Transactions</h3></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead>
+        <tbody>${state.transactions.length===0?'<tr><td colspan="4" class="empty-state">No transactions</td></tr>':
+          state.transactions.map(t=>`<tr><td>${fmtDate(t.date)}</td><td><span class="tag">${t.type}</span></td><td>${sanitize(t.description)}</td><td>${fmtCurrency(t.amount)}</td></tr>`).join('')}</tbody>
+      </table></div></div>`;
+}
+
+function renderStatements() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>My Statements</h3></div>
+      <div style="padding:22px;">
+        <p class="text-sm text-muted">Download your account statement.</p>
+        <button class="btn btn-primary mt-4" onclick="exportCSV('savings')"><i class="fas fa-download"></i> Download Savings CSV</button>
+      </div>
+    </div>`;
+}
+
+function renderNotificationsPage() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>My Notifications</h3></div>
+      <div style="padding:16px;">
+        ${state.notifications.length === 0 ? '<div class="empty-state"><i class="fas fa-bell-slash"></i><p>No notifications</p></div>' :
+          state.notifications.map(n => `
+            <div style="padding:12px;border-bottom:1px solid var(--border-light);${n.read?'':'background:#f0f9ff;'}">
+              <div style="font-weight:600;">${sanitize(n.title)}</div>
+              <div class="text-sm text-muted">${sanitize(n.message)}</div>
+              <div class="text-sm text-muted" style="font-size:11px;">${fmtDateTime(n.createdAt)}</div>
+            </div>
+          `).join('')}
+      </div>
+    </div>`;
+}
+
+function renderSupport() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>Support Center</h3></div>
+      <div style="padding:22px;">
+        <p class="text-sm">Contact the cooperative office for assistance:</p>
+        <p class="mt-2"><i class="fas fa-phone"></i> <strong>${state.settings.contact || '+250 788 000 000'}</strong></p>
+        <p class="mt-2"><i class="fas fa-map-marker-alt"></i> ${sanitize(state.settings.address || 'Kigali, Rwanda')}</p>
+      </div>
+    </div>`;
+}
+
+function renderSecurity() {
+  document.getElementById('pageContent').innerHTML = `
+    <div class="table-wrapper"><div class="table-header"><h3>Security</h3></div>
+      <div style="padding:22px;">
+        <p class="text-sm text-muted">Change your password.</p>
+        <div class="form-group mt-4" style="max-width:400px;"><label>New Password</label><input type="password" id="newPwd" /></div>
+        <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+      </div>
+    </div>`;
+}
+
+window.changePassword = async function() {
+  const pwd = document.getElementById('newPwd').value;
+  if (!pwd || pwd.length < 6) return showToast('Password must be at least 6 characters', 'error');
+  try {
+    await updatePassword(state.currentUser, pwd);
+    showToast('Password updated');
+  } catch (e) {
+    showToast('Update failed. Re-login and try again.', 'error');
+  }
+};
+
+// ============================================================
+// GLOBAL SEARCH
+// ============================================================
+window.handleSearch = function(q) {
+  if (!q) return;
+  q = q.toLowerCase();
+};
+
+// Expose functions
+window.showToast = showToast;
+window.closeModal = closeModal;
+window.getInitials = getInitials;
+
+// ============================================================
+// FIRST SUPER ADMIN BOOTSTRAP
+// ============================================================
+// Create manually in Firebase Console:
+// 1. Authentication → Users → Add user
+// 2. Copy UID
+// 3. Firestore → collection "users" → Document ID = UID
+//    Fields: email, name, role: "SUPER_ADMIN", active: true, createdAt
+</script>
+</body>
+</html>
