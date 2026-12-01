@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="rw">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COOP RWANDA · Cooperative Management</title>
+  <title>COOP RWANDA · Imicungire y'Amakoperative</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -100,6 +100,7 @@
     tr:hover td { background: #fafbfc; }
     .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 30px; font-size: 11px; font-weight: 600; text-transform: capitalize; }
     .status-badge.pending { background: #fef3c7; color: #92400e; }
+    .status-badge.paid { background: #d1fae5; color: #065f46; }
     .status-badge.approved { background: #d1fae5; color: #065f46; }
     .status-badge.rejected { background: #fee2e2; color: #991b1b; }
     .status-badge.active { background: #dbeafe; color: #1e40af; }
@@ -503,96 +504,96 @@
     <div id="loginView">
       <div class="auth-brand">
         <div class="brand-icon">V</div>
-        <div><h1>COOP RWANDA</h1><p>Empowering Cooperatives Through Digital Innovation</p></div>
+        <div><h1>COOP RWANDA</h1><p>Imicungire y'Amakoperative mu Buhanzi</p></div>
       </div>
-      <h2>Welcome back</h2>
-      <p class="sub">Sign in to your cooperative dashboard</p>
+      <h2>Murakaza neza</h2>
+      <p class="sub">Injira mu rukuta rw'ikoperative yawe</p>
       <div class="form-group">
-        <label for="loginEmail">Email</label>
+        <label for="loginEmail">Imeyili</label>
         <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="username" />
       </div>
       <div class="form-group">
-        <label for="loginPassword">Password</label>
+        <label for="loginPassword">Ijambo ry'ibanga</label>
         <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
       </div>
       <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:18px;">
         <label style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
-          <input type="checkbox" id="rememberMe" /> Remember me
+          <input type="checkbox" id="rememberMe" /> Nzibuke
         </label>
-        <a style="font-size:12px; color:var(--accent-blue); cursor:pointer;" onclick="handleForgotPassword()">Forgot password?</a>
+        <a style="font-size:12px; color:var(--accent-blue); cursor:pointer;" onclick="handleForgotPassword()">Wibagiwe ijambo ry'ibanga?</a>
       </div>
-      <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Sign In <i class="fas fa-arrow-right"></i></button>
-      <div class="auth-footer">New member? <a onclick="switchAuthView('register')">Register here</a></div>
-      <div class="auth-footer" style="margin-top:8px;"><a onclick="switchAuthView('track')">Check application status</a></div>
+      <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Injira <i class="fas fa-arrow-right"></i></button>
+      <div class="auth-footer">Nta konti ufite? <a onclick="switchAuthView('register')">Iyandikishe hano</a></div>
+      <div class="auth-footer" style="margin-top:8px;"><a onclick="switchAuthView('track')">Reba uko ubusabe bugenda</a></div>
     </div>
 
     <div id="registerView" class="hidden">
       <div class="auth-brand">
         <div class="brand-icon">V</div>
-        <div><h1>COOP RWANDA</h1><p>Member Registration</p></div>
+        <div><h1>COOP RWANDA</h1><p>Kwiyandikisha kw'Umunyamuryango</p></div>
       </div>
-      <h2>Join the cooperative</h2>
-      <p class="sub">Submit your application for review</p>
+      <h2>Injira mu koperative</h2>
+      <p class="sub">Ohereza ubusabe bwawe kugira ngo busuzumwe</p>
       <div class="form-row">
-        <div class="form-group"><label>Full Name *</label><input type="text" id="regFullName" placeholder="Jean Doe" /></div>
-        <div class="form-group"><label>National ID *</label><input type="text" id="regNationalId" placeholder="1199070012345678" /></div>
+        <div class="form-group"><label>Amazina yombi *</label><input type="text" id="regFullName" placeholder="Jean Doe" /></div>
+        <div class="form-group"><label>Indangamuntu *</label><input type="text" id="regNationalId" placeholder="1199070012345678" /></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Phone *</label><input type="text" id="regPhone" placeholder="0788123456" /></div>
-        <div class="form-group"><label>Email *</label><input type="email" id="regEmail" placeholder="jean@example.com" /></div>
+        <div class="form-group"><label>Telefone *</label><input type="text" id="regPhone" placeholder="0788123456" /></div>
+        <div class="form-group"><label>Imeyili *</label><input type="email" id="regEmail" placeholder="jean@example.com" /></div>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Password *</label>
-          <input type="password" id="regPassword" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required />
+          <label>Ijambo ry'ibanga *</label>
+          <input type="password" id="regPassword" placeholder="Nibura 6 inyuguti" minlength="6" autocomplete="new-password" required />
         </div>
         <div class="form-group">
-          <label>Confirm Password *</label>
-          <input type="password" id="regConfirmPassword" placeholder="Repeat your password" autocomplete="new-password" required />
+          <label>Emeza ijambo ry'ibanga *</label>
+          <input type="password" id="regConfirmPassword" placeholder="Subiramo ijambo ry'ibanga" autocomplete="new-password" required />
         </div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Gender</label><select id="regGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
-        <div class="form-group"><label>Date of Birth</label><input type="date" id="regDob" /></div>
+        <div class="form-group"><label>Igitsina</label><select id="regGender"><option>Gabo</option><option>Gore</option><option>Ubundi</option></select></div>
+        <div class="form-group"><label>Itariki y'amavuko</label><input type="date" id="regDob" /></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Province</label><input type="text" id="regProvince" placeholder="Kigali" /></div>
-        <div class="form-group"><label>District</label><input type="text" id="regDistrict" placeholder="Gasabo" /></div>
+        <div class="form-group"><label>Intara</label><input type="text" id="regProvince" placeholder="Kigali" /></div>
+        <div class="form-group"><label>Akarere</label><input type="text" id="regDistrict" placeholder="Gasabo" /></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Sector</label><input type="text" id="regSector" placeholder="Remera" /></div>
-        <div class="form-group"><label>Cell</label><input type="text" id="regCell" placeholder="Nyabisindu" /></div>
+        <div class="form-group"><label>Umurenge</label><input type="text" id="regSector" placeholder="Remera" /></div>
+        <div class="form-group"><label>Akagari</label><input type="text" id="regCell" placeholder="Nyabisindu" /></div>
       </div>
-      <div class="form-group"><label>Village</label><input type="text" id="regVillage" placeholder="Amahoro" /></div>
-      <button class="btn btn-primary" id="registerBtn" onclick="submitRegistration()">Submit Application <i class="fas fa-paper-plane"></i></button>
-      <div class="auth-footer">Already registered? <a onclick="switchAuthView('login')">Sign in</a></div>
+      <div class="form-group"><label>Umudugudu</label><input type="text" id="regVillage" placeholder="Amahoro" /></div>
+      <button class="btn btn-primary" id="registerBtn" onclick="submitRegistration()">Ohereza Ubusabe <i class="fas fa-paper-plane"></i></button>
+      <div class="auth-footer">Wamaze kwiyandikisha? <a onclick="switchAuthView('login')">Injira</a></div>
     </div>
 
     <div id="trackView" class="hidden">
       <div class="auth-brand">
         <div class="brand-icon">V</div>
-        <div><h1>COOP RWANDA</h1><p>Application Tracking</p></div>
+        <div><h1>COOP RWANDA</h1><p>Gukurikirana Ubusabe</p></div>
       </div>
-      <h2>Check your application</h2>
-      <p class="sub">Enter your tracking number to see the status</p>
-      <div class="form-group"><label>Tracking Number</label><input type="text" id="trackInput" placeholder="APP-XXXXXX" /></div>
-      <button class="btn btn-primary" onclick="trackApplication()">Check Status <i class="fas fa-search"></i></button>
+      <h2>Reba uko ubusabe bwawe bugenda</h2>
+      <p class="sub">Shyiramo nimero yawe y'ubusabe (Tracking Number)</p>
+      <div class="form-group"><label>Nimero y'ubusabe</label><input type="text" id="trackInput" placeholder="APP-XXXXXX" /></div>
+      <button class="btn btn-primary" onclick="trackApplication()">Reba Uko Bugenda <i class="fas fa-search"></i></button>
       <div id="trackResult" class="mt-4"></div>
-      <div class="auth-footer"><a onclick="switchAuthView('login')">Back to Sign In</a></div>
+      <div class="auth-footer"><a onclick="switchAuthView('login')">Subira ku Kwinjira</a></div>
     </div>
 
     <div id="activationView" class="hidden">
       <div class="auth-brand">
         <div class="brand-icon">V</div>
-        <div><h1>COOP RWANDA</h1><p>Account Activation</p></div>
+        <div><h1>COOP RWANDA</h1><p>Gukoresha Konti</p></div>
       </div>
-      <h2>Activate your account</h2>
-      <p class="sub">Create a password to activate your member account</p>
-      <div class="form-group"><label>Member Email</label><input type="email" id="activateEmail" placeholder="your@email.com" /></div>
-      <div class="form-group"><label>New Password</label><input type="password" id="activatePassword" placeholder="Minimum 6 characters" /></div>
-      <div class="form-group"><label>Confirm Password</label><input type="password" id="activateConfirm" placeholder="Repeat password" /></div>
-      <button class="btn btn-primary" onclick="activateAccount()">Activate Account <i class="fas fa-check-circle"></i></button>
-      <div class="auth-footer"><a onclick="switchAuthView('login')">Back to Sign In</a></div>
+      <h2>Koresha konti yawe</h2>
+      <p class="sub">Shyiraho ijambo ry'ibanga kugira ngo ukoreshe konti yawe</p>
+      <div class="form-group"><label>Imeyili y'umunyamuryango</label><input type="email" id="activateEmail" placeholder="your@email.com" /></div>
+      <div class="form-group"><label>Ijambo ry'ibanga rishya</label><input type="password" id="activatePassword" placeholder="Nibura 6 inyuguti" /></div>
+      <div class="form-group"><label>Emeza ijambo ry'ibanga</label><input type="password" id="activateConfirm" placeholder="Subiramo ijambo ry'ibanga" /></div>
+      <button class="btn btn-primary" onclick="activateAccount()">Koresha Konti <i class="fas fa-check-circle"></i></button>
+      <div class="auth-footer"><a onclick="switchAuthView('login')">Subira ku Kwinjira</a></div>
     </div>
   </div>
 </div>
@@ -602,14 +603,14 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="brand-icon">V</div>
-      <div class="brand-text">COOP RWANDA<small>Cooperative Management</small></div>
+      <div class="brand-text">COOP RWANDA<small>Imicungire y'Amakoperative</small></div>
     </div>
     <nav class="sidebar-nav" id="sidebarNav"></nav>
     <div class="sidebar-footer">
       <div class="user-block">
         <div class="user-avatar" id="sidebarAvatar">--</div>
         <div class="user-details">
-          <div class="name" id="sidebarName">Loading...</div>
+          <div class="name" id="sidebarName">Turashakisha...</div>
           <div class="role" id="sidebarRole">--</div>
         </div>
       </div>
@@ -622,7 +623,7 @@
         <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
         <div class="search-box">
           <i class="fas fa-search"></i>
-          <input type="text" id="globalSearch" placeholder="Search members, loans, transactions..." oninput="handleSearch(this.value)" />
+          <input type="text" id="globalSearch" placeholder="Shakisha abanyamuryango, inguzanyo, ibyatanzwe..." oninput="handleSearch(this.value)" />
         </div>
       </div>
       <div class="topbar-right">
@@ -632,21 +633,21 @@
         </button>
         <div class="profile-dropdown" onclick="toggleProfileMenu()">
           <div class="avatar-sm" id="topAvatar">--</div>
-          <div><div class="name-sm" id="topName">Loading...</div><div class="role-sm" id="topRole">--</div></div>
+          <div><div class="name-sm" id="topName">Turashakisha...</div><div class="role-sm" id="topRole">--</div></div>
           <i class="fas fa-chevron-down" style="font-size:10px; color:var(--text-muted);"></i>
         </div>
       </div>
     </div>
 
     <div class="dropdown-menu" id="profileMenu">
-      <button onclick="navigateTo('profile')"><i class="fas fa-user"></i> My Profile</button>
-      <button class="danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+      <button onclick="navigateTo('profile')"><i class="fas fa-user"></i> Umwirondoro Wanjye</button>
+      <button class="danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Sohoka</button>
     </div>
 
     <div class="notification-panel" id="notificationPanel">
       <div style="padding:14px 16px; border-bottom:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:14px;">Notifications</strong>
-        <button class="btn btn-sm btn-secondary" onclick="markAllRead()">Mark all read</button>
+        <strong style="font-size:14px;">Amatangazo</strong>
+        <button class="btn btn-sm btn-secondary" onclick="markAllRead()">Menyekanisha byose nk'ibyasomwe</button>
       </div>
       <div id="notificationList"></div>
     </div>
@@ -667,35 +668,35 @@
         <path d="M14 27 L22 35 L38 19"/>
       </svg>
     </div>
-    <h2>🎉 Congratulations!</h2>
-    <p class="success-sub" id="successName">Welcome to COOP RWANDA!</p>
+    <h2>🎉 Twishimiye!</h2>
+    <p class="success-sub" id="successName">Murakaza neza muri COOP RWANDA!</p>
 
     <div class="tracking-box">
-      <div class="tracking-label">Your Application Tracking Number</div>
+      <div class="tracking-label">Nimero yawe y'ubusabe (Tracking Number)</div>
       <div class="tracking-code" id="successTracking">APP-XXXXXX</div>
       <button class="copy-btn" id="copyTrackingBtn" onclick="copyTrackingCode()">
-        <i class="fas fa-copy"></i> Copy Code
+        <i class="fas fa-copy"></i> Kopi Nimero
       </button>
     </div>
 
     <div class="success-info">
       <i class="fas fa-info-circle"></i>
-      Your application has been submitted successfully. Please save your tracking number.
-      You can log in <strong>after approval</strong> by the cooperative administrator.
+      Ubusabe bwawe bwakiriwe neza. Ntibwibagirwe kubika iyi nimero.
+      Ushobora kwinjira <strong>nyuma y'uko ubusabe bwawe bwemewe</strong> n'ubuyobozi bw'ikoperative.
     </div>
 
     <div class="success-actions">
       <button class="btn btn-secondary" onclick="closeSuccessFlyer();switchAuthView('track');">
-        <i class="fas fa-search"></i> Track Status
+        <i class="fas fa-search"></i> Reba Uko Bugenda
       </button>
       <button class="btn btn-primary" onclick="closeSuccessFlyer();switchAuthView('login');">
-        <i class="fas fa-sign-in-alt"></i> Go to Login
+        <i class="fas fa-sign-in-alt"></i> Jya ku Kwinjira
       </button>
     </div>
 
     <div class="success-footer">
-      A notification will be sent once your application is reviewed.<br/>
-      <strong>COOP RWANDA</strong> · Empowering Cooperatives
+      Uzabona ubutumwa nyuma y'uko ubusabe bwawe busuzumwe.<br/>
+      <strong>COOP RWANDA</strong> · Imicungire y'Amakoperative
     </div>
   </div>
 </div>
@@ -745,10 +746,10 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 // ============================================================
-// CLOUDINARY CONFIG (HINDURA IYI)
+// CLOUDINARY CONFIG
 // ============================================================
-const CLOUDINARY_CLOUD_NAME = "dnsqlbmie"; // <-- Shyiramo Cloud Name yawe
-const CLOUDINARY_UPLOAD_PRESET = "coop_rwanda"; // <-- Shyiramo Upload Preset yawe (Igomba kuba ari "Unsigned")
+const CLOUDINARY_CLOUD_NAME = "dnsqlbmie";
+const CLOUDINARY_UPLOAD_PRESET = "coop_rwanda";
 
 // ============================================================
 // GLOBAL STATE
@@ -774,73 +775,75 @@ const state = {
 };
 
 const ROLE_LABELS = {
-  'SUPER_ADMIN': 'Super Admin',
-  'COOPERATIVE_MANAGER': 'Cooperative Manager',
-  'ACCOUNTANT': 'Accountant',
-  'LOAN_OFFICER': 'Loan Officer',
-  'SECRETARY': 'Secretary',
-  'MEMBER': 'Member'
+  'SUPER_ADMIN': 'Umuyobozi Mukuru',
+  'COOPERATIVE_MANAGER': 'Umuyobozi w\'Ikoperative',
+  'ACCOUNTANT': 'Umubitsi',
+  'LOAN_OFFICER': 'Ushinzwe Inguzanyo',
+  'SECRETARY': 'Umunyamabanga',
+  'MEMBER': 'Umunyamuryango'
 };
 
 const NAV_ITEMS = {
   SUPER_ADMIN: [
-    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
-    { id: 'applications', label: 'Applications', icon: 'fa-file-signature' },
-    { id: 'members', label: 'Members', icon: 'fa-users' },
-    { id: 'savings', label: 'Savings', icon: 'fa-piggy-bank' },
-    { id: 'shares', label: 'Shares', icon: 'fa-chart-line' },
-    { id: 'loans', label: 'Loans', icon: 'fa-hand-holding-usd' },
-    { id: 'repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
-    { id: 'contributions', label: 'Contributions', icon: 'fa-donate' },
-    { id: 'accounting', label: 'Accounting', icon: 'fa-calculator' },
-    { id: 'inventory', label: 'Inventory', icon: 'fa-boxes' },
-    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' },
-    { id: 'audit', label: 'Audit Logs', icon: 'fa-shield-alt' },
-    { id: 'settings', label: 'Settings', icon: 'fa-cog' }
+    { id: 'dashboard', label: 'Imbonerahamwe', icon: 'fa-chart-pie' },
+    { id: 'applications', label: 'Ubusabe', icon: 'fa-file-signature' },
+    { id: 'members', label: 'Abanyamuryango', icon: 'fa-users' },
+    { id: 'savings', label: 'Ubwizigame', icon: 'fa-piggy-bank' },
+    { id: 'shares', label: 'Imigabane', icon: 'fa-chart-line' },
+    { id: 'loans', label: 'Inguzanyo', icon: 'fa-hand-holding-usd' },
+    { id: 'repayments', label: 'Ukwishyura', icon: 'fa-money-bill-wave' },
+    { id: 'contributions', label: 'Umusanzu', icon: 'fa-donate' },
+    { id: 'accounting', label: 'Ibaruramari', icon: 'fa-calculator' },
+    { id: 'inventory', label: 'Ibikoresho', icon: 'fa-boxes' },
+    { id: 'reports', label: 'Raporo', icon: 'fa-chart-bar' },
+    { id: 'audit', label: 'Ibyakozwe', icon: 'fa-shield-alt' },
+    { id: 'settings', label: 'Igenamiterere', icon: 'fa-cog' }
   ],
   COOPERATIVE_MANAGER: [
-    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
-    { id: 'members', label: 'Members', icon: 'fa-users' },
-    { id: 'savings', label: 'Savings', icon: 'fa-piggy-bank' },
-    { id: 'loans', label: 'Loans', icon: 'fa-hand-holding-usd' },
-    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' },
-    { id: 'announcements', label: 'Announcements', icon: 'fa-bullhorn' }
+    { id: 'dashboard', label: 'Imbonerahamwe', icon: 'fa-chart-pie' },
+    { id: 'applications', label: 'Ubusabe', icon: 'fa-file-signature' },
+    { id: 'members', label: 'Abanyamuryango', icon: 'fa-users' },
+    { id: 'savings', label: 'Ubwizigame', icon: 'fa-piggy-bank' },
+    { id: 'loans', label: 'Inguzanyo', icon: 'fa-hand-holding-usd' },
+    { id: 'contributions', label: 'Umusanzu', icon: 'fa-donate' },
+    { id: 'reports', label: 'Raporo', icon: 'fa-chart-bar' },
+    { id: 'announcements', label: 'Amatangazo', icon: 'fa-bullhorn' }
   ],
   ACCOUNTANT: [
-    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
-    { id: 'savings', label: 'Savings', icon: 'fa-piggy-bank' },
-    { id: 'shares', label: 'Shares', icon: 'fa-chart-line' },
-    { id: 'repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
-    { id: 'contributions', label: 'Contributions', icon: 'fa-donate' },
-    { id: 'accounting', label: 'Accounting', icon: 'fa-calculator' },
-    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' }
+    { id: 'dashboard', label: 'Imbonerahamwe', icon: 'fa-chart-pie' },
+    { id: 'savings', label: 'Ubwizigame', icon: 'fa-piggy-bank' },
+    { id: 'shares', label: 'Imigabane', icon: 'fa-chart-line' },
+    { id: 'repayments', label: 'Ukwishyura', icon: 'fa-money-bill-wave' },
+    { id: 'contributions', label: 'Umusanzu', icon: 'fa-donate' },
+    { id: 'accounting', label: 'Ibaruramari', icon: 'fa-calculator' },
+    { id: 'reports', label: 'Raporo', icon: 'fa-chart-bar' }
   ],
   LOAN_OFFICER: [
-    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
-    { id: 'loans', label: 'Loans', icon: 'fa-hand-holding-usd' },
-    { id: 'repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
-    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' }
+    { id: 'dashboard', label: 'Imbonerahamwe', icon: 'fa-chart-pie' },
+    { id: 'loans', label: 'Inguzanyo', icon: 'fa-hand-holding-usd' },
+    { id: 'repayments', label: 'Ukwishyura', icon: 'fa-money-bill-wave' },
+    { id: 'reports', label: 'Raporo', icon: 'fa-chart-bar' }
   ],
   SECRETARY: [
-    { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
-    { id: 'members', label: 'Members', icon: 'fa-users' },
-    { id: 'applications', label: 'Applications', icon: 'fa-file-signature' },
-    { id: 'announcements', label: 'Announcements', icon: 'fa-bullhorn' }
+    { id: 'dashboard', label: 'Imbonerahamwe', icon: 'fa-chart-pie' },
+    { id: 'members', label: 'Abanyamuryango', icon: 'fa-users' },
+    { id: 'applications', label: 'Ubusabe', icon: 'fa-file-signature' },
+    { id: 'announcements', label: 'Amatangazo', icon: 'fa-bullhorn' }
   ],
   MEMBER: [
-    { id: 'dashboard', label: 'My Dashboard', icon: 'fa-chart-pie' },
-    { id: 'profile', label: 'My Profile', icon: 'fa-user' },
-    { id: 'my-savings', label: 'My Savings', icon: 'fa-piggy-bank' },
-    { id: 'my-shares', label: 'My Shares', icon: 'fa-chart-line' },
-    { id: 'my-loans', label: 'My Loans', icon: 'fa-hand-holding-usd' },
-    { id: 'my-repayments', label: 'Repayments', icon: 'fa-money-bill-wave' },
-    { id: 'my-contributions', label: 'Contributions', icon: 'fa-donate' },
-    { id: 'transactions', label: 'Transactions', icon: 'fa-exchange-alt' },
-    { id: 'statements', label: 'Statements', icon: 'fa-file-invoice' },
-    { id: 'notifications', label: 'Notifications', icon: 'fa-bell' },
-    { id: 'announcements', label: 'Announcements', icon: 'fa-bullhorn' },
-    { id: 'support', label: 'Support', icon: 'fa-headset' },
-    { id: 'security', label: 'Security', icon: 'fa-lock' }
+    { id: 'dashboard', label: 'Imbonerahamwe Yanjye', icon: 'fa-chart-pie' },
+    { id: 'profile', label: 'Umwirondoro Wanjye', icon: 'fa-user' },
+    { id: 'my-savings', label: 'Ubwizigame Bwanjye', icon: 'fa-piggy-bank' },
+    { id: 'my-shares', label: 'Imigabane Yanjye', icon: 'fa-chart-line' },
+    { id: 'my-loans', label: 'Inguzanyo Zanjye', icon: 'fa-hand-holding-usd' },
+    { id: 'my-repayments', label: 'Ukwishyura Kwanjye', icon: 'fa-money-bill-wave' },
+    { id: 'my-contributions', label: 'Umusanzu Wanjye', icon: 'fa-donate' },
+    { id: 'transactions', label: 'Ibyakozwe', icon: 'fa-exchange-alt' },
+    { id: 'statements', label: 'Inyemezabwishyu', icon: 'fa-file-invoice' },
+    { id: 'notifications', label: 'Amatangazo', icon: 'fa-bell' },
+    { id: 'announcements', label: 'Amatangazo Rusange', icon: 'fa-bullhorn' },
+    { id: 'support', label: 'Ubufasha', icon: 'fa-headset' },
+    { id: 'security', label: 'Umutekano', icon: 'fa-lock' }
   ]
 };
 
@@ -851,7 +854,7 @@ let lastTrackingCode = '';
 // UTILITIES
 // ============================================================
 function fmtCurrency(amount) {
-  return (Number(amount) || 0).toLocaleString('en-RW') + ' RWF';
+  return (Number(amount) || 0).toLocaleString('en-RW') + ' FRW';
 }
 function fmtDate(d) {
   if (!d) return '—';
@@ -895,12 +898,12 @@ function closeModal() { document.getElementById('modalOverlay').classList.remove
 window.showRegistrationSuccess = function(fullName, tracking) {
   lastTrackingCode = tracking;
   document.getElementById('successName').innerHTML =
-    `Welcome, <strong>${sanitize(fullName)}</strong>! Your application has been received.`;
+    `Murakaza neza, <strong>${sanitize(fullName)}</strong>! Ubusabe bwawe bwakiriwe.`;
   document.getElementById('successTracking').textContent = tracking;
 
   const copyBtn = document.getElementById('copyTrackingBtn');
   copyBtn.classList.remove('copied');
-  copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Code';
+  copyBtn.innerHTML = '<i class="fas fa-copy"></i> Kopi Nimero';
 
   spawnConfetti();
   document.getElementById('successOverlay').classList.add('open');
@@ -916,10 +919,10 @@ window.copyTrackingCode = function() {
   const btn = document.getElementById('copyTrackingBtn');
   const done = () => {
     btn.classList.add('copied');
-    btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+    btn.innerHTML = '<i class="fas fa-check"></i> Byakoporowe!';
     setTimeout(() => {
       btn.classList.remove('copied');
-      btn.innerHTML = '<i class="fas fa-copy"></i> Copy Code';
+      btn.innerHTML = '<i class="fas fa-copy"></i> Kopi Nimero';
     }, 2500);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -982,10 +985,10 @@ window.handleLogin = async function() {
   const email = document.getElementById('loginEmail').value.trim();
   const password = document.getElementById('loginPassword').value;
   const remember = document.getElementById('rememberMe').checked;
-  if (!email || !password) return showToast('Please enter email and password', 'error');
+  if (!email || !password) return showToast('Nyamuneka shyiramo imeyili n\'ijambo ry\'ibanga', 'error');
   const btn = document.getElementById('loginBtn');
   btn.disabled = true;
-  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Signing in...';
+  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Kwinjira...';
   try {
     await signInWithEmailAndPassword(auth, email, password);
     if (remember) {
@@ -995,35 +998,35 @@ window.handleLogin = async function() {
     }
   } catch (err) {
     btn.disabled = false;
-    btn.innerHTML = 'Sign In <i class="fas fa-arrow-right"></i>';
-    let msg = 'Login failed';
-    if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') msg = 'Invalid email or password';
-    else if (err.code === 'auth/wrong-password') msg = 'Incorrect password';
-    else if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Try again later.';
+    btn.innerHTML = 'Injira <i class="fas fa-arrow-right"></i>';
+    let msg = 'Kwinjira byanze';
+    if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') msg = 'Imeyili cyangwa ijambo ry\'ibanga sibyo';
+    else if (err.code === 'auth/wrong-password') msg = 'Ijambo ry\'ibanga sibyo';
+    else if (err.code === 'auth/too-many-requests') msg = 'Wagerageje kwinjira kenshi. Ongera ugerageze nyuma.';
     showToast(msg, 'error');
   }
 };
 
 window.handleForgotPassword = async function() {
   const email = document.getElementById('loginEmail').value.trim();
-  if (!email) return showToast('Enter your email first', 'error');
+  if (!email) return showToast('Banza ushyiremo imeyili yawe', 'error');
   try {
     await sendPasswordResetEmail(auth, email);
-    showToast('Password reset email sent. Check your inbox.', 'info');
+    showToast('Ubutumwa bwo guhindura ijambo ry\'ibanga bwoherejwe kuri imeyili yawe.', 'info');
   } catch (e) {
-    showToast('Could not send reset email. Check the address.', 'error');
+    showToast('Ntibyakunze kohereza ubutumwa. Reba imeyili yawe.', 'error');
   }
 };
 
 window.handleLogout = async function() {
   try {
-    await writeAuditLog('LOGOUT', 'User logged out');
+    await writeAuditLog('SOGOUT', 'Umukoresha yasohotse');
     await signOut(auth);
-  } catch (e) { showToast('Logout failed', 'error'); }
+  } catch (e) { showToast('Gusohoka byanze', 'error'); }
 };
 
 window.activateAccount = function() {
-  showToast('Use "Forgot password" on the login page to set your password after approval.', 'info');
+  showToast('Koresha "Wibagiwe ijambo ry\'ibanga" ku ipaji yo kwinjira nyuma y\'uko wemewe.', 'info');
 };
 
 window.submitRegistration = async function() {
@@ -1035,18 +1038,18 @@ window.submitRegistration = async function() {
   const confirmPassword = document.getElementById('regConfirmPassword').value;
 
   if (!fullName || !nationalId || !phone || !email || !password || !confirmPassword) {
-    return showToast('Please fill all required fields.', 'error');
+    return showToast('Nyamuneka uzuzа imyanya yose isabwa.', 'error');
   }
   if (password.length < 6) {
-    return showToast('Password must contain at least 6 characters.', 'error');
+    return showToast('Ijambo ry\'ibanga rigomba kuba nibura inyuguti 6.', 'error');
   }
   if (password !== confirmPassword) {
-    return showToast('Passwords do not match.', 'error');
+    return showToast('Amagambo y\'ibanga ntahuye.', 'error');
   }
 
   const btn = document.getElementById('registerBtn');
   btn.disabled = true;
-  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Creating account...';
+  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Gukora konti...';
 
   let registrationCredential = null;
 
@@ -1089,7 +1092,7 @@ window.submitRegistration = async function() {
     });
 
     btn.disabled = false;
-    btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
+    btn.innerHTML = 'Ohereza Ubusabe <i class="fas fa-paper-plane"></i>';
 
     showRegistrationSuccess(fullName, tracking);
 
@@ -1099,41 +1102,41 @@ window.submitRegistration = async function() {
       await signOut(auth).catch(() => {});
     }
     btn.disabled = false;
-    btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
+    btn.innerHTML = 'Ohereza Ubusabe <i class="fas fa-paper-plane"></i>';
 
-    let message = err.message || 'Registration failed.';
-    if (err.code === 'auth/email-already-in-use') message = 'This email already has an account. Please sign in instead.';
-    else if (err.code === 'auth/invalid-email') message = 'Please enter a valid email address.';
-    else if (err.code === 'auth/weak-password') message = 'Please choose a stronger password.';
-    else if (err.code === 'permission-denied') message = 'Permission denied. Please check your Firestore security rules.';
+    let message = err.message || 'Kwiyandikisha byanze.';
+    if (err.code === 'auth/email-already-in-use') message = 'Iyi imeyili isanzwe ifite konti. Nyamuneka injira aho kwi yandikisha.';
+    else if (err.code === 'auth/invalid-email') message = 'Nyamuneka shyiramo imeyili yemewe.';
+    else if (err.code === 'auth/weak-password') message = 'Nyamuneka hitamo ijambo ry\'ibanga rikomeye.';
+    else if (err.code === 'permission-denied') message = 'Uruhushya rwanzwe. Reba amabwiriza ya Firestore.';
     showToast(message, 'error');
   }
 };
 
 window.trackApplication = async function() {
   const tracking = document.getElementById('trackInput').value.trim();
-  if (!tracking) return showToast('Enter a tracking number', 'error');
+  if (!tracking) return showToast('Shyiramo nimero y\'ubusabe', 'error');
   const resultEl = document.getElementById('trackResult');
   resultEl.innerHTML = '<div class="spinner" style="width:24px;height:24px;"></div>';
   try {
     const q = query(collection(db, 'applications'), where('trackingNumber', '==', tracking), limit(1));
     const snap = await getDocs(q);
     if (snap.empty) {
-      resultEl.innerHTML = '<div class="toast error" style="animation:none;"><i class="fas fa-times-circle"></i> No application found with that tracking number.</div>';
+      resultEl.innerHTML = '<div class="toast error" style="animation:none;"><i class="fas fa-times-circle"></i> Nta busabe bubonetse kuri iyi nimero.</div>';
       return;
     }
     const appData = snap.docs[0].data();
     resultEl.innerHTML = `
       <div style="background:#f8fafc;border-radius:12px;padding:16px;">
         <div style="font-weight:700;margin-bottom:8px;">${sanitize(appData.fullName)}</div>
-        <div class="text-sm text-muted mb-2">Tracking: ${sanitize(appData.trackingNumber)}</div>
+        <div class="text-sm text-muted mb-2">Nimero: ${sanitize(appData.trackingNumber)}</div>
         <div class="status-badge ${(appData.status||'').toLowerCase()}" style="font-size:13px;padding:6px 14px;">${appData.status}</div>
-        ${appData.status === 'APPROVED' ? '<p class="text-sm text-muted mt-2" style="color:#065f46;">Your application was approved. You can now sign in.</p>' : ''}
-        ${appData.status === 'REJECTED' ? `<p class="text-sm mt-2" style="color:#991b1b;">Reason: ${sanitize(appData.rejectionReason||'Not specified')}</p>` : ''}
+        ${appData.status === 'APPROVED' ? '<p class="text-sm text-muted mt-2" style="color:#065f46;">Ubusabe bwawe bwemewe. Ushobora kwinjira nonaha.</p>' : ''}
+        ${appData.status === 'REJECTED' ? `<p class="text-sm mt-2" style="color:#991b1b;">Impamvu: ${sanitize(appData.rejectionReason||'Ntabwo yatanzwe')}</p>` : ''}
       </div>
     `;
   } catch (e) {
-    resultEl.innerHTML = '<div class="text-sm" style="color:#991b1b;">Error checking status. Try again.</div>';
+    resultEl.innerHTML = '<div class="text-sm" style="color:#991b1b;">Habaye ikibazo mu kugenzura ubusabe. Ongera ugerageze.</div>';
   }
 };
 
@@ -1258,7 +1261,7 @@ onAuthStateChanged(auth, async (user) => {
     try {
       const profileSnap = await getDoc(doc(db, 'users', user.uid));
       if (!profileSnap.exists()) {
-        showToast('User profile missing. Contact admin.', 'error');
+        showToast('Umwirondoro wawe ntibonetse. Vugana n\'ubuyobozi.', 'error');
         await signOut(auth);
         return;
       }
@@ -1266,7 +1269,7 @@ onAuthStateChanged(auth, async (user) => {
       
       // Check active status
       if (profile.active === false) {
-        showToast('Your account is inactive. Please contact the Super Admin.', 'error');
+        showToast('Konti yawe ni idakora. Vugana n\'Umuyobozi Mukuru.', 'error');
         await signOut(auth);
         return;
       }
@@ -1282,7 +1285,7 @@ onAuthStateChanged(auth, async (user) => {
       renderPage('dashboard');
     } catch (e) {
       console.error(e);
-      showToast('Failed to load profile', 'error');
+      showToast('Gutangiza umwirondoro byanze', 'error');
       await signOut(auth);
     }
   } else {
@@ -1354,7 +1357,7 @@ window.navigateTo = function(section) {
 function renderNotifications() {
   const el = document.getElementById('notificationList');
   if (!state.notifications.length) {
-    el.innerHTML = '<div class="empty-state" style="padding:32px;"><i class="fas fa-bell-slash"></i><p>No notifications</p></div>';
+    el.innerHTML = '<div class="empty-state" style="padding:32px;"><i class="fas fa-bell-slash"></i><p>Nta matangazo</p></div>';
     return;
   }
   el.innerHTML = state.notifications.map(n => `
@@ -1379,7 +1382,7 @@ window.markAllRead = async function() {
   const batch = writeBatch(db);
   state.notifications.filter(n => !n.read).forEach(n => batch.update(doc(db, 'notifications', n.id), { read: true }));
   await batch.commit();
-  showToast('All marked as read', 'info');
+  showToast('Byose byamenyekanishijwe nk\'ibyasomwe', 'info');
 };
 
 // ============================================================
@@ -1434,11 +1437,11 @@ function renderPage(section) {
       case 'notifications': return renderNotificationsPage();
       case 'support': return renderSupport();
       case 'security': return renderSecurity();
-      default: el.innerHTML = '<div class="empty-state"><i class="fas fa-tools"></i><p>Section under construction</p></div>';
+      default: el.innerHTML = '<div class="empty-state"><i class="fas fa-tools"></i><p>Iyi ngingo ntirakora</p></div>';
     }
   } catch (e) {
     console.error('Render error:', e);
-    el.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading section</p></div>';
+    el.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Habaye ikibazo mu kubona iyi paji</p></div>';
   }
 }
 
@@ -1465,32 +1468,32 @@ function renderAdminDashboard() {
 
   document.getElementById('pageContent').innerHTML = `
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-users"></i></div><div class="kpi-label">Total Members</div><div class="kpi-value">${totalMembers}</div><div class="kpi-sub">${activeMembers} active</div></div>
-      <div class="kpi-card"><div class="kpi-icon purple"><i class="fas fa-file-signature"></i></div><div class="kpi-label">Pending Applications</div><div class="kpi-value">${pendingApps}</div><div class="kpi-sub">Awaiting review</div></div>
-      <div class="kpi-card"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Total Savings</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalSavings)}</div><div class="kpi-sub">Net deposits</div></div>
-      <div class="kpi-card"><div class="kpi-icon green"><i class="fas fa-chart-line"></i></div><div class="kpi-label">Total Shares</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalShares)}</div><div class="kpi-sub">Share capital</div></div>
-      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Active Loans</div><div class="kpi-value">${activeLoans.length}</div><div class="kpi-sub">Outstanding: ${fmtCurrency(outstanding)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-users"></i></div><div class="kpi-label">Abanyamuryango Bose</div><div class="kpi-value">${totalMembers}</div><div class="kpi-sub">${activeMembers} bakora</div></div>
+      <div class="kpi-card"><div class="kpi-icon purple"><i class="fas fa-file-signature"></i></div><div class="kpi-label">Ubusabe Butegereje</div><div class="kpi-value">${pendingApps}</div><div class="kpi-sub">Butegetswe gusuzumwa</div></div>
+      <div class="kpi-card"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Ubwizigame Bose</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalSavings)}</div><div class="kpi-sub">Amafaranga yabitswe</div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><i class="fas fa-chart-line"></i></div><div class="kpi-label">Imigabane Yose</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalShares)}</div><div class="kpi-sub">Imigabane y'ikoperative</div></div>
+      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Inguzanyo Zikora</div><div class="kpi-value">${activeLoans.length}</div><div class="kpi-sub">Zisigaye: ${fmtCurrency(outstanding)}</div></div>
     </div>
     <div class="chart-grid">
-      <div class="chart-card"><h3>Membership Growth</h3><div class="chart-container"><canvas id="chartMembership"></canvas></div></div>
-      <div class="chart-card"><h3>Monthly Savings</h3><div class="chart-container"><canvas id="chartSavings"></canvas></div></div>
+      <div class="chart-card"><h3>Ubwiyongere bw'Abanyamuryango</h3><div class="chart-container"><canvas id="chartMembership"></canvas></div></div>
+      <div class="chart-card"><h3>Ubwizigame bwa Buri Kwezi</h3><div class="chart-container"><canvas id="chartSavings"></canvas></div></div>
     </div>
     <div class="chart-grid">
-      <div class="chart-card"><h3>Loan Status Distribution</h3><div class="chart-container"><canvas id="chartLoans"></canvas></div></div>
-      <div class="chart-card"><h3>Recent Activity</h3>
-        <div class="table-scroll"><table><thead><tr><th>Action</th><th>Description</th></tr></thead><tbody>
-        ${state.auditLogs.slice(0,5).map(l => `<tr><td><span class="tag">${l.action}</span></td><td class="text-sm">${sanitize(l.description)}</td></tr>`).join('') || '<tr><td colspan="2" class="empty-state">No activity</td></tr>'}
+      <div class="chart-card"><h3>Imiterere y'Inguzanyo</h3><div class="chart-container"><canvas id="chartLoans"></canvas></div></div>
+      <div class="chart-card"><h3>Ibyakozwe Vuba</h3>
+        <div class="table-scroll"><table><thead><tr><th>Igikorwa</th><th>Ibisobanuro</th></tr></thead><tbody>
+        ${state.auditLogs.slice(0,5).map(l => `<tr><td><span class="tag">${l.action}</span></td><td class="text-sm">${sanitize(l.description)}</td></tr>`).join('') || '<tr><td colspan="2" class="empty-state">Nta gikorwa</td></tr>'}
         </tbody></table></div>
       </div>
     </div>
   `;
 
   setTimeout(() => {
-    drawChart('chartMembership', 'bar', ['Jan','Feb','Mar','Apr','May','Jun'], [0,0,0,0,0,totalMembers], 'Members');
-    drawChart('chartSavings', 'line', ['Jan','Feb','Mar','Apr','May','Jun'], [0,0,0,0,0,totalSavings], 'Savings');
+    drawChart('chartMembership', 'bar', ['Mut','Gash','Wer','Ukw','Gic','Kam'], [0,0,0,0,0,totalMembers], 'Abanyamuryango');
+    drawChart('chartSavings', 'line', ['Mut','Gash','Wer','Ukw','Gic','Kam'], [0,0,0,0,0,totalSavings], 'Ubwizigame');
     const loanCounts = {};
     state.loans.forEach(l => { loanCounts[l.status] = (loanCounts[l.status]||0)+1; });
-    drawChart('chartLoans', 'doughnut', Object.keys(loanCounts), Object.values(loanCounts), 'Loans');
+    drawChart('chartLoans', 'doughnut', Object.keys(loanCounts), Object.values(loanCounts), 'Inguzanyo');
   }, 100);
 }
 
@@ -1507,19 +1510,19 @@ function renderMemberDashboard() {
 
   document.getElementById('pageContent').innerHTML = `
     <div style="margin-bottom:24px;">
-      <h2 style="font-size:22px;font-weight:700;">Welcome, ${sanitize(state.userProfile.name)}</h2>
-      <p class="text-muted text-sm">Member ID: ${memberId || '—'}</p>
+      <h2 style="font-size:22px;font-weight:700;">Murakaza neza, ${sanitize(state.userProfile.name)}</h2>
+      <p class="text-muted text-sm">Nimero y'Umunyamuryango: ${memberId || '—'}</p>
     </div>
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Total Savings</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalSavings)}</div></div>
-      <div class="kpi-card"><div class="kpi-icon green"><i class="fas fa-chart-line"></i></div><div class="kpi-label">Total Shares</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(sharesVal)}</div></div>
-      <div class="kpi-card"><div class="kpi-icon purple"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Outstanding Loan</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(outstanding)}</div></div>
-      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-donate"></i></div><div class="kpi-label">Contributions</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(contribs)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Ubwizigame Bwanjye</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(totalSavings)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><i class="fas fa-chart-line"></i></div><div class="kpi-label">Imigabane Yanjye</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(sharesVal)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon purple"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Inguzanyo Ntarasubiza</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(outstanding)}</div></div>
+      <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-donate"></i></div><div class="kpi-label">Umusanzu Wanjye</div><div class="kpi-value" style="font-size:22px;">${fmtCurrency(contribs)}</div></div>
     </div>
     <div class="table-wrapper">
-      <div class="table-header"><h3>Recent Transactions</h3></div>
-      <div class="table-scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead><tbody>
-        ${state.transactions.slice(0,5).map(t => `<tr><td>${fmtDate(t.date)}</td><td><span class="tag">${t.type}</span></td><td>${sanitize(t.description)}</td><td>${fmtCurrency(t.amount)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty-state">No transactions yet</td></tr>'}
+      <div class="table-header"><h3>Ibyakozwe Vuba</h3></div>
+      <div class="table-scroll"><table><thead><tr><th>Itariki</th><th>Ubwoko</th><th>Ibisobanuro</th><th>Umubare</th></tr></thead><tbody>
+        ${state.transactions.slice(0,5).map(t => `<tr><td>${fmtDate(t.date)}</td><td><span class="tag">${t.type}</span></td><td>${sanitize(t.description)}</td><td>${fmtCurrency(t.amount)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty-state">Nta byakozwe</td></tr>'}
       </tbody></table></div>
     </div>
   `;
@@ -1552,19 +1555,20 @@ function drawChart(id, type, labels, data, label) {
 // ============================================================
 function renderApplications() {
   const apps = state.applications;
+  const canApprove = ['SUPER_ADMIN','COOPERATIVE_MANAGER'].includes(state.userProfile.role);
   document.getElementById('pageContent').innerHTML = `
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Total</div><div class="kpi-value">${apps.length}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Pending</div><div class="kpi-value" style="color:#92400e;">${apps.filter(a=>a.status==='PENDING').length}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Approved</div><div class="kpi-value" style="color:#065f46;">${apps.filter(a=>a.status==='APPROVED').length}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Rejected</div><div class="kpi-value" style="color:#991b1b;">${apps.filter(a=>a.status==='REJECTED').length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Bose</div><div class="kpi-value">${apps.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Bategereje</div><div class="kpi-value" style="color:#92400e;">${apps.filter(a=>a.status==='PENDING').length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Bemejwe</div><div class="kpi-value" style="color:#065f46;">${apps.filter(a=>a.status==='APPROVED').length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Byanzwe</div><div class="kpi-value" style="color:#991b1b;">${apps.filter(a=>a.status==='REJECTED').length}</div></div>
     </div>
     <div class="table-wrapper">
-      <div class="table-header"><h3>Member Applications</h3></div>
+      <div class="table-header"><h3>Ubusabe bw'Abanyamuryango</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Tracking</th><th>Name</th><th>Phone</th><th>Email</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Nimero</th><th>Amazina</th><th>Telefone</th><th>Imeyili</th><th>Yatanze</th><th>Imiterere</th><th>Ibikorwa</th></tr></thead>
         <tbody>
-          ${apps.length === 0 ? '<tr><td colspan="7" class="empty-state">No applications</td></tr>' :
+          ${apps.length === 0 ? '<tr><td colspan="7" class="empty-state">Nta busabe</td></tr>' :
             apps.map(a => `<tr>
               <td><strong>${a.trackingNumber}</strong></td>
               <td>${sanitize(a.fullName)}</td>
@@ -1573,10 +1577,10 @@ function renderApplications() {
               <td class="text-sm">${fmtDate(a.submittedAt)}</td>
               <td><span class="status-badge ${a.status.toLowerCase()}">${a.status}</span></td>
               <td>
-                ${a.status === 'PENDING' ? `
-                  <button class="btn btn-sm btn-primary" onclick="approveApplication('${a.id}')" title="Approve"><i class="fas fa-check"></i></button>
-                  <button class="btn btn-sm btn-danger" onclick="openRejectModal('${a.id}')" title="Reject"><i class="fas fa-times"></i></button>
-                ` : '<span class="text-sm text-muted">Processed</span>'}
+                ${canApprove && a.status === 'PENDING' ? `
+                  <button class="btn btn-sm btn-primary" onclick="approveApplication('${a.id}')" title="Emeza"><i class="fas fa-check"></i></button>
+                  <button class="btn btn-sm btn-danger" onclick="openRejectModal('${a.id}')" title="Anga"><i class="fas fa-times"></i></button>
+                ` : '<span class="text-sm text-muted">Byakozwe</span>'}
               </td>
             </tr>`).join('')}
         </tbody>
@@ -1587,9 +1591,9 @@ function renderApplications() {
 
 window.approveApplication = async function(id) {
   const currentUser = auth.currentUser;
-  if (!currentUser) return showToast('Please sign in again.', 'error');
-  if (state.userProfile?.role !== 'SUPER_ADMIN') {
-    return showToast('Only Super Admin can approve applications.', 'error');
+  if (!currentUser) return showToast('Nyamuneka ongera winjire.', 'error');
+  if (!['SUPER_ADMIN','COOPERATIVE_MANAGER'].includes(state.userProfile?.role)) {
+    return showToast('Ni Umuyobozi Mukuru cyangwa Umuyobozi w\'Ikoperative gusa wemerewe kwemeza ubusabe.', 'error');
   }
 
   try {
@@ -1598,10 +1602,10 @@ window.approveApplication = async function(id) {
 
     const result = await runTransaction(db, async (transaction) => {
       const appSnap = await transaction.get(appRef);
-      if (!appSnap.exists()) throw new Error('Application not found.');
+      if (!appSnap.exists()) throw new Error('Ubusabe ntibubonetse.');
       const app = appSnap.data();
-      if (app.status !== 'PENDING') throw new Error('This application has already been processed.');
-      if (!app.email || !app.fullName) throw new Error('Application is missing required information.');
+      if (app.status !== 'PENDING') throw new Error('Ubu busabe bwamaze gukorwa.');
+      if (!app.email || !app.fullName) throw new Error('Ubusabe bukubiyemo amakuru akenewe.');
 
       const counterSnap = await transaction.get(counterRef);
       const nextNum = counterSnap.exists() ? Number(counterSnap.data().value || 1000) + 1 : 1001;
@@ -1627,7 +1631,7 @@ window.approveApplication = async function(id) {
         createdAt: serverTimestamp(),
         regDate: todayISO(),
         approvedBy: currentUser.uid,
-        approvedByName: state.userProfile?.name || currentUser.email || 'Super Admin',
+        approvedByName: state.userProfile?.name || currentUser.email || 'Ubuyobozi',
         approvedAt: serverTimestamp()
       });
 
@@ -1636,7 +1640,7 @@ window.approveApplication = async function(id) {
       transaction.update(appRef, {
         status: 'APPROVED',
         approvedBy: currentUser.uid,
-        approvedByName: state.userProfile?.name || currentUser.email || 'Super Admin',
+        approvedByName: state.userProfile?.name || currentUser.email || 'Ubuyobozi',
         approvedAt: serverTimestamp(),
         memberId: memberId
       });
@@ -1658,42 +1662,42 @@ window.approveApplication = async function(id) {
 
       await addDoc(collection(db, 'notifications'), {
         userId: appData.userId,
-        title: 'Application Approved',
-        message: `Your application has been approved. Your Member ID is ${result}. You can now sign in.`,
+        title: 'Ubusabe Bwemewe',
+        message: `Ubusabe bwawe bwemewe. Nimero yawe y'umunyamuryango ni ${result}. Ushobora kwinjira nonaha.`,
         type: 'SUCCESS',
         read: false,
         createdAt: serverTimestamp()
       });
     }
 
-    await writeAuditLog('APPROVE_MEMBER', `Approved application ${id} → ${result}`, id);
-    showToast(`Application approved. Member ID: ${result}`, 'success');
+    await writeAuditLog('EMEZA_UMUNYAMURYANGO', `Yemeje ubusabe ${id} → ${result}`, id);
+    showToast(`Ubusabe bwemewe. Nimero y'umunyamuryango: ${result}`, 'success');
   } catch (e) {
     console.error('Approval error:', e);
-    showToast(e.message || 'Approval failed.', 'error');
+    showToast(e.message || 'Kwemeza byanze.', 'error');
   }
 };
 
 window.openRejectModal = function(id) {
-  openModal('Reject Application', `
-    <p class="text-sm text-muted mb-4">Please provide a reason for rejection.</p>
-    <div class="form-group"><label>Reason *</label><textarea id="rejectReason" placeholder="Incomplete documentation..."></textarea></div>
-  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-danger" onclick="confirmReject('${id}')">Reject</button>`);
+  openModal('Anga Ubusabe', `
+    <p class="text-sm text-muted mb-4">Nyamuneka tanga impamvu yo kwanga ubu busabe.</p>
+    <div class="form-group"><label>Impamvu *</label><textarea id="rejectReason" placeholder="Inyandiko zitaruzuye..."></textarea></div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Hagarika</button>
+      <button class="btn btn-danger" onclick="confirmReject('${id}')">Anga</button>`);
 };
 
 window.confirmReject = async function(id) {
   const reason = document.getElementById('rejectReason').value.trim();
-  if (!reason) return showToast('Reason required', 'error');
+  if (!reason) return showToast('Impamvu irakenewe', 'error');
   try {
     await updateDoc(doc(db, 'applications', id), {
       status: 'REJECTED', rejectionReason: reason,
       approvedBy: state.userProfile.name, approvedAt: serverTimestamp()
     });
-    await writeAuditLog('REJECT_MEMBER', `Rejected ${id}: ${reason}`, id);
+    await writeAuditLog('ANGA_UMUNYAMURYANGO', `Yanze ${id}: ${reason}`, id);
     closeModal();
-    showToast('Application rejected', 'info');
-  } catch (e) { showToast('Failed', 'error'); }
+    showToast('Ubusabe bwanzwe', 'info');
+  } catch (e) { showToast('Byanze', 'error'); }
 };
 
 // ============================================================
@@ -1701,24 +1705,27 @@ window.confirmReject = async function(id) {
 // ============================================================
 function renderMembers() {
   const members = state.members;
+  const canAssignRole = ['SUPER_ADMIN','COOPERATIVE_MANAGER'].includes(state.userProfile.role);
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Members (${members.length})</h3></div>
+      <div class="table-header"><h3>Abanyamuryango (${members.length})</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Member ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Nimero</th><th>Amazina</th><th>Telefone</th><th>Imeyili</th><th>Uruhare</th><th>Imiterere</th><th>Yinjiye</th><th>Ibikorwa</th></tr></thead>
         <tbody>
-          ${members.length === 0 ? '<tr><td colspan="8" class="empty-state">No members</td></tr>' :
+          ${members.length === 0 ? '<tr><td colspan="8" class="empty-state">Nta banyamuryango</td></tr>' :
             members.map(m => `<tr>
               <td><strong>${m.memberId || m.id}</strong></td>
               <td>${sanitize(m.fullName || m.name)}</td>
               <td>${sanitize(m.phone)}</td>
               <td>${sanitize(m.email)}</td>
-              <td><span class="tag">${ROLE_LABELS[m.role] || m.role || 'MEMBER'}</span></td>
+              <td><span class="tag">${ROLE_LABELS[m.role] || m.role || 'Umunyamuryango'}</span></td>
               <td><span class="status-badge ${(m.status||'').toLowerCase()}">${m.status}</span></td>
               <td class="text-sm">${fmtDate(m.createdAt || m.regDate)}</td>
               <td>
-                <button class="btn btn-sm btn-secondary" onclick="openRoleModal('${m.id}','${m.memberId || ''}','${m.role || 'MEMBER'}')" title="Change Role"><i class="fas fa-user-tag"></i></button>
-                <button class="btn btn-sm btn-secondary" onclick="openStatusModal('${m.id}','${m.status}')" title="Change Status"><i class="fas fa-toggle-on"></i></button>
+                ${canAssignRole ? `
+                  <button class="btn btn-sm btn-secondary" onclick="openRoleModal('${m.id}','${m.memberId || ''}','${m.role || 'MEMBER'}')" title="Hindura Uruhare"><i class="fas fa-user-tag"></i></button>
+                  <button class="btn btn-sm btn-secondary" onclick="openStatusModal('${m.id}','${m.status}')" title="Hindura Imiterere"><i class="fas fa-toggle-on"></i></button>
+                ` : ''}
               </td>
             </tr>`).join('')}
         </tbody>
@@ -1727,28 +1734,31 @@ function renderMembers() {
 }
 
 window.openRoleModal = function(memberDocId, memberId, currentRole) {
-  openModal('Change Role', `
-    <p class="text-sm text-muted mb-4">Assign a new role for <strong>${sanitize(memberId)}</strong>.</p>
+  openModal('Hindura Uruhare', `
+    <p class="text-sm text-muted mb-4">Shyiraho uruhare rushya kuri <strong>${sanitize(memberId)}</strong>.</p>
     <div class="form-group">
-      <label>New Role</label>
+      <label>Uruhare Rushya</label>
       <select id="newRoleSelect">
-        <option value="MEMBER" ${currentRole === 'MEMBER' ? 'selected' : ''}>Member</option>
-        <option value="LOAN_OFFICER" ${currentRole === 'LOAN_OFFICER' ? 'selected' : ''}>Loan Officer</option>
-        <option value="ACCOUNTANT" ${currentRole === 'ACCOUNTANT' ? 'selected' : ''}>Accountant</option>
-        <option value="SECRETARY" ${currentRole === 'SECRETARY' ? 'selected' : ''}>Secretary</option>
-        <option value="COOPERATIVE_MANAGER" ${currentRole === 'COOPERATIVE_MANAGER' ? 'selected' : ''}>Cooperative Manager</option>
+        <option value="MEMBER" ${currentRole === 'MEMBER' ? 'selected' : ''}>Umunyamuryango</option>
+        <option value="LOAN_OFFICER" ${currentRole === 'LOAN_OFFICER' ? 'selected' : ''}>Ushinzwe Inguzanyo</option>
+        <option value="ACCOUNTANT" ${currentRole === 'ACCOUNTANT' ? 'selected' : ''}>Umubitsi</option>
+        <option value="SECRETARY" ${currentRole === 'SECRETARY' ? 'selected' : ''}>Umunyamabanga</option>
+        <option value="COOPERATIVE_MANAGER" ${currentRole === 'COOPERATIVE_MANAGER' ? 'selected' : ''}>Umuyobozi w\'Ikoperative</option>
       </select>
     </div>
-    <p class="text-sm text-muted">Note: Super Admin cannot be assigned.</p>
-  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="changeUserRole('${memberDocId}')">Save Role</button>`);
+    <p class="text-sm text-muted">Icyitonderwa: Umuyobozi Mukuru ntashobora gushyirwaho.</p>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Hagarika</button>
+      <button class="btn btn-primary" onclick="changeUserRole('${memberDocId}')">Bika Uruhare</button>`);
 };
 
 window.changeUserRole = async function(memberDocId) {
   const newRole = document.getElementById('newRoleSelect').value;
+  if (!['SUPER_ADMIN','COOPERATIVE_MANAGER'].includes(state.userProfile.role)) {
+    return showToast('Ntabwo wemerewe guhindura uruhare.', 'error');
+  }
   try {
     const memberDoc = await getDoc(doc(db, 'members', memberDocId));
-    if (!memberDoc.exists()) throw new Error('Member not found.');
+    if (!memberDoc.exists()) throw new Error('Umunyamuryango ntabonetse.');
     const memberData = memberDoc.data();
     const userId = memberData.userId;
 
@@ -1758,33 +1768,36 @@ window.changeUserRole = async function(memberDocId) {
       await updateDoc(doc(db, 'users', userId), { role: newRole });
     }
 
-    await writeAuditLog('CHANGE_ROLE', `Changed role for ${memberData.memberId} to ${newRole}`, memberDocId);
+    await writeAuditLog('HINDURA_URUHARE', `Yahinduye uruhare rwa ${memberData.memberId} aba ${newRole}`, memberDocId);
     closeModal();
-    showToast(`Role updated to ${ROLE_LABELS[newRole] || newRole}`, 'success');
+    showToast(`Uruhare rwahinduwe rwaba ${ROLE_LABELS[newRole] || newRole}`, 'success');
   } catch (err) {
-    showToast(err.message || 'Failed to update role', 'error');
+    showToast(err.message || 'Guhindura uruhare byanze', 'error');
   }
 };
 
 window.openStatusModal = function(memberDocId, currentStatus) {
-  openModal('Change Status', `
-    <p class="text-sm text-muted mb-4">Change account status for this member.</p>
+  openModal('Hindura Imiterere', `
+    <p class="text-sm text-muted mb-4">Hindura imiterere ya konti y'uyu munyamuryango.</p>
     <div class="form-group">
-      <label>Status</label>
+      <label>Imiterere</label>
       <select id="newStatusSelect">
-        <option value="ACTIVE" ${currentStatus === 'ACTIVE' ? 'selected' : ''}>Active (Able to log in)</option>
-        <option value="INACTIVE" ${currentStatus === 'INACTIVE' ? 'selected' : ''}>Inactive (Cannot log in)</option>
+        <option value="ACTIVE" ${currentStatus === 'ACTIVE' ? 'selected' : ''}>Irakora (Ashobora kwinjira)</option>
+        <option value="INACTIVE" ${currentStatus === 'INACTIVE' ? 'selected' : ''}>Idakora (Ntashobora kwinjira)</option>
       </select>
     </div>
-  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="changeUserStatus('${memberDocId}')">Save Status</button>`);
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Hagarika</button>
+      <button class="btn btn-primary" onclick="changeUserStatus('${memberDocId}')">Bika Imiterere</button>`);
 };
 
 window.changeUserStatus = async function(memberDocId) {
   const newStatus = document.getElementById('newStatusSelect').value;
+  if (!['SUPER_ADMIN','COOPERATIVE_MANAGER'].includes(state.userProfile.role)) {
+    return showToast('Ntabwo wemerewe guhindura imiterere.', 'error');
+  }
   try {
     const memberDoc = await getDoc(doc(db, 'members', memberDocId));
-    if (!memberDoc.exists()) throw new Error('Member not found.');
+    if (!memberDoc.exists()) throw new Error('Umunyamuryango ntabonetse.');
     const memberData = memberDoc.data();
     const userId = memberData.userId;
 
@@ -1794,11 +1807,11 @@ window.changeUserStatus = async function(memberDocId) {
       await updateDoc(doc(db, 'users', userId), { active: newStatus === 'ACTIVE' });
     }
 
-    await writeAuditLog('CHANGE_STATUS', `Changed status for ${memberData.memberId} to ${newStatus}`, memberDocId);
+    await writeAuditLog('HINDURA_IMITERERE', `Yahinduye imiterere ya ${memberData.memberId} aba ${newStatus}`, memberDocId);
     closeModal();
-    showToast(`Status updated to ${newStatus}`, 'success');
+    showToast(`Imiterere yahinduwe yaba ${newStatus}`, 'success');
   } catch (err) {
-    showToast(err.message || 'Failed to update status', 'error');
+    showToast(err.message || 'Guhindura imiterere byanze', 'error');
   }
 };
 
@@ -1810,17 +1823,17 @@ function renderSavings() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
       <div class="table-header">
-        <h3>Savings Transactions</h3>
-        ${canRecord ? '<button class="btn btn-primary btn-sm" onclick="openSavingsModal()"><i class="fas fa-plus"></i> Record Savings</button>' : ''}
+        <h3>Ibyatanzwe mu Bwizigame</h3>
+        ${canRecord ? '<button class="btn btn-primary btn-sm" onclick="openSavingsModal()"><i class="fas fa-plus"></i> Andika Ubwizigame</button>' : ''}
       </div>
       <div class="table-scroll"><table>
-        <thead><tr><th>ID</th><th>Member</th><th>Type</th><th>Amount</th><th>Date</th><th>Description</th></tr></thead>
+        <thead><tr><th>ID</th><th>Umunyamuryango</th><th>Ubwoko</th><th>Umubare</th><th>Itariki</th><th>Ibisobanuro</th></tr></thead>
         <tbody>
-          ${state.savings.length === 0 ? '<tr><td colspan="6" class="empty-state">No savings records</td></tr>' :
+          ${state.savings.length === 0 ? '<tr><td colspan="6" class="empty-state">Nta byatanzwe</td></tr>' :
             state.savings.slice(0,100).map(s => `<tr>
               <td class="text-sm">${s.id.slice(0,8)}</td>
               <td>${sanitize(s.memberName || s.memberId)}</td>
-              <td><span class="status-badge ${s.type === 'DEPOSIT' ? 'approved' : 'pending'}">${s.type}</span></td>
+              <td><span class="status-badge ${s.type === 'DEPOSIT' ? 'approved' : 'pending'}">${s.type === 'DEPOSIT' ? 'Kwishyura' : 'Gukuramo'}</span></td>
               <td><strong>${fmtCurrency(s.amount)}</strong></td>
               <td class="text-sm">${fmtDate(s.date)}</td>
               <td class="text-sm">${sanitize(s.description || '')}</td>
@@ -1831,18 +1844,18 @@ function renderSavings() {
 }
 
 window.openSavingsModal = function() {
-  openModal('Record Savings', `
-    <div class="form-group"><label>Member *</label>
+  openModal('Andika Ubwizigame', `
+    <div class="form-group"><label>Umunyamuryango *</label>
       <select id="savMember">${state.members.map(m => `<option value="${m.id}">${sanitize(m.fullName)} (${m.memberId})</option>`).join('')}</select>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Type *</label><select id="savType"><option value="DEPOSIT">Deposit</option><option value="WITHDRAWAL">Withdrawal</option></select></div>
-      <div class="form-group"><label>Amount (RWF) *</label><input type="number" id="savAmount" min="1" /></div>
+      <div class="form-group"><label>Ubwoko *</label><select id="savType"><option value="DEPOSIT">Kwishyura</option><option value="WITHDRAWAL">Gukuramo</option></select></div>
+      <div class="form-group"><label>Umubare (FRW) *</label><input type="number" id="savAmount" min="1" /></div>
     </div>
-    <div class="form-group"><label>Date *</label><input type="date" id="savDate" value="${todayISO()}" /></div>
-    <div class="form-group"><label>Description</label><input type="text" id="savDesc" placeholder="Monthly savings" /></div>
-  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="submitSavings()">Save</button>`);
+    <div class="form-group"><label>Itariki *</label><input type="date" id="savDate" value="${todayISO()}" /></div>
+    <div class="form-group"><label>Ibisobanuro</label><input type="text" id="savDesc" placeholder="Ubwizigame bwa buri kwezi" /></div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Hagarika</button>
+      <button class="btn btn-primary" onclick="submitSavings()">Bika</button>`);
 };
 
 window.submitSavings = async function() {
@@ -1851,7 +1864,7 @@ window.submitSavings = async function() {
   const amount = Number(document.getElementById('savAmount').value);
   const date = document.getElementById('savDate').value;
   const desc = document.getElementById('savDesc').value;
-  if (!amount || amount <= 0) return showToast('Invalid amount', 'error');
+  if (!amount || amount <= 0) return showToast('Umubare ntari wo', 'error');
   try {
     const member = state.members.find(m => m.id === memberId);
     await addDoc(collection(db, 'savings'), {
@@ -1869,25 +1882,25 @@ window.submitSavings = async function() {
     if (member?.userId) {
       await addDoc(collection(db, 'notifications'), {
         userId: member.userId,
-        title: 'Savings recorded',
-        message: `${type} of ${fmtCurrency(amount)} recorded.`,
+        title: 'Ubwizigame bwanditswe',
+        message: `${type === 'DEPOSIT' ? 'Kwishyura' : 'Gukuramo'} kwa ${fmtCurrency(amount)} kwanditswe.`,
         type: 'SUCCESS', read: false, createdAt: serverTimestamp()
       });
     }
-    await writeAuditLog('RECORD_SAVINGS', `${type} ${fmtCurrency(amount)} for ${member?.fullName || memberId}`, memberId);
+    await writeAuditLog('ANDIKA_UBWIZIGAME', `${type} ${fmtCurrency(amount)} kuri ${member?.fullName || memberId}`, memberId);
     closeModal();
-    showToast('Savings recorded');
-  } catch (e) { showToast('Failed: ' + e.message, 'error'); }
+    showToast('Ubwizigame bwanditswe');
+  } catch (e) { showToast('Byanze: ' + e.message, 'error'); }
 };
 
 function renderShares() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Share Capital</h3></div>
+      <div class="table-header"><h3>Imigabane</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>ID</th><th>Member</th><th>Quantity</th><th>Price</th><th>Total</th><th>Date</th></tr></thead>
+        <thead><tr><th>ID</th><th>Umunyamuryango</th><th>Ingano</th><th>Igiciro</th><th>Igiteranyo</th><th>Itariki</th></tr></thead>
         <tbody>
-          ${state.shares.length === 0 ? '<tr><td colspan="6" class="empty-state">No shares</td></tr>' :
+          ${state.shares.length === 0 ? '<tr><td colspan="6" class="empty-state">Nta migabane</td></tr>' :
             state.shares.map(s => `<tr>
               <td class="text-sm">${s.id.slice(0,8)}</td>
               <td>${sanitize(s.memberName || s.memberId)}</td>
@@ -1905,17 +1918,17 @@ function renderLoans() {
   const canApprove = ['SUPER_ADMIN','LOAN_OFFICER','COOPERATIVE_MANAGER'].includes(state.userProfile.role);
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Loan Applications</h3></div>
+      <div class="table-header"><h3>Inguzanyo Zasabwe</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Purpose</th><th>Period</th><th>Status</th><th>Applied</th><th>Actions</th></tr></thead>
+        <thead><tr><th>ID</th><th>Umunyamuryango</th><th>Umubare</th><th>Impamvu</th><th>Igihe</th><th>Imiterere</th><th>Yasabye</th><th>Ibikorwa</th></tr></thead>
         <tbody>
-          ${state.loans.length === 0 ? '<tr><td colspan="8" class="empty-state">No loans</td></tr>' :
+          ${state.loans.length === 0 ? '<tr><td colspan="8" class="empty-state">Nta nguzanyo</td></tr>' :
             state.loans.map(l => `<tr>
               <td class="text-sm">${l.id.slice(0,8)}</td>
               <td>${sanitize(l.memberName || l.memberId)}</td>
               <td><strong>${fmtCurrency(l.amount)}</strong></td>
               <td>${sanitize(l.purpose)}</td>
-              <td>${l.repaymentPeriod}m</td>
+              <td>${l.repaymentPeriod} amezi</td>
               <td><span class="status-badge ${(l.status||'').toLowerCase().replace('_','-')}">${l.status}</span></td>
               <td class="text-sm">${fmtDate(l.appliedAt)}</td>
               <td>
@@ -1936,9 +1949,9 @@ window.approveLoan = async function(id) {
       status: 'APPROVED', approvedAt: serverTimestamp(),
       approvedBy: state.userProfile.name
     });
-    await writeAuditLog('APPROVE_LOAN', `Loan ${id} approved`, id);
-    showToast('Loan approved');
-  } catch (e) { showToast('Failed', 'error'); }
+    await writeAuditLog('EMEZA_INGUZANYO', `Yemeje inguzanyo ${id}`, id);
+    showToast('Inguzanyo yemewe');
+  } catch (e) { showToast('Byanze', 'error'); }
 };
 window.rejectLoan = async function(id) {
   try {
@@ -1946,18 +1959,18 @@ window.rejectLoan = async function(id) {
       status: 'REJECTED', approvedAt: serverTimestamp(),
       approvedBy: state.userProfile.name
     });
-    showToast('Loan rejected', 'info');
-  } catch (e) { showToast('Failed', 'error'); }
+    showToast('Inguzanyo yanzwe', 'info');
+  } catch (e) { showToast('Byanze', 'error'); }
 };
 
 function renderRepayments() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Repayments</h3></div>
+      <div class="table-header"><h3>Ukwishyura</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>ID</th><th>Loan</th><th>Member</th><th>Amount</th><th>Date</th></tr></thead>
+        <thead><tr><th>ID</th><th>Inguzanyo</th><th>Umunyamuryango</th><th>Umubare</th><th>Itariki</th></tr></thead>
         <tbody>
-          ${state.repayments.length === 0 ? '<tr><td colspan="5" class="empty-state">No repayments</td></tr>' :
+          ${state.repayments.length === 0 ? '<tr><td colspan="5" class="empty-state">Nta kwishyura</td></tr>' :
             state.repayments.map(r => `<tr>
               <td class="text-sm">${r.id.slice(0,8)}</td>
               <td class="text-sm">${(r.loanId||'').slice(0,8)}</td>
@@ -1971,13 +1984,14 @@ function renderRepayments() {
 }
 
 function renderContributions() {
+  const canApprove = ['SUPER_ADMIN','ACCOUNTANT','COOPERATIVE_MANAGER'].includes(state.userProfile.role);
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Contributions</h3></div>
+      <div class="table-header"><h3>Umusanzu</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Type</th><th>Status</th><th>Date</th></tr></thead>
+        <thead><tr><th>ID</th><th>Umunyamuryango</th><th>Umubare</th><th>Ubwoko</th><th>Imiterere</th><th>Itariki</th><th>Ibikorwa</th></tr></thead>
         <tbody>
-          ${state.contributions.length === 0 ? '<tr><td colspan="6" class="empty-state">No contributions</td></tr>' :
+          ${state.contributions.length === 0 ? '<tr><td colspan="7" class="empty-state">Nta musanzu</td></tr>' :
             state.contributions.map(c => `<tr>
               <td class="text-sm">${c.id.slice(0,8)}</td>
               <td>${sanitize(c.memberName || c.memberId)}</td>
@@ -1985,11 +1999,108 @@ function renderContributions() {
               <td>${sanitize(c.type)}</td>
               <td><span class="status-badge ${(c.status||'').toLowerCase()}">${c.status}</span></td>
               <td class="text-sm">${fmtDate(c.date)}</td>
+              <td>
+                ${canApprove && c.status === 'PENDING' ? `
+                  <button class="btn btn-sm btn-primary" onclick="approveContribution('${c.id}')" title="Emeza"><i class="fas fa-check"></i></button>
+                  <button class="btn btn-sm btn-danger" onclick="rejectContribution('${c.id}')" title="Anga"><i class="fas fa-times"></i></button>
+                ` : ''}
+              </td>
             </tr>`).join('')}
         </tbody>
       </table></div>
     </div>`;
 }
+
+window.approveContribution = async function(id) {
+  if (!['SUPER_ADMIN','ACCOUNTANT','COOPERATIVE_MANAGER'].includes(state.userProfile.role)) {
+    return showToast('Ntabwo wemerewe kwemeza umusanzu.', 'error');
+  }
+  try {
+    const contribRef = doc(db, 'contributions', id);
+    const contribSnap = await getDoc(contribRef);
+    if (!contribSnap.exists()) throw new Error('Umusanzu ntabonetse.');
+    const contrib = contribSnap.data();
+    if (contrib.status !== 'PENDING') throw new Error('Uyu musanzu wamaze gukorwa.');
+
+    await updateDoc(contribRef, { status: 'PAID', approvedBy: state.userProfile.name, approvedAt: serverTimestamp() });
+
+    // 1. Add to Savings (DEPOSIT)
+    await addDoc(collection(db, 'savings'), {
+      memberId: contrib.memberId,
+      memberName: contrib.memberName,
+      userId: contrib.userId || null,
+      type: 'DEPOSIT',
+      amount: contrib.amount,
+      date: contrib.date,
+      description: `Umusanzu wemejwe (${contrib.type})`,
+      recordedBy: state.userProfile.name,
+      createdAt: serverTimestamp()
+    });
+
+    // 2. Add Transaction
+    await addDoc(collection(db, 'transactions'), {
+      memberId: contrib.memberId,
+      userId: contrib.userId || null,
+      type: 'CONTRIBUTION_DEPOSIT',
+      amount: contrib.amount,
+      date: contrib.date,
+      description: `Umusanzu wemejwe (${contrib.type})`,
+      recordedBy: state.userProfile.name,
+      createdAt: serverTimestamp()
+    });
+
+    // 3. Notify the member
+    if (contrib.userId) {
+      await addDoc(collection(db, 'notifications'), {
+        userId: contrib.userId,
+        title: 'Umusanzu Wemewe',
+        message: `Umusanzu wawe wa ${fmtCurrency(contrib.amount)} wemewe kandi wongewe mu bwizigame bwawe.`,
+        type: 'SUCCESS',
+        read: false,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    await writeAuditLog('EMEZA_UMUSANZU', `Yemeje umusanzu ${id} kuri ${contrib.memberName}`, id);
+    showToast('Umusanzu wemewe kandi wongewe mu bwizigame.', 'success');
+  } catch (err) {
+    showToast(err.message || 'Kwemeza umusanzu byanze.', 'error');
+  }
+};
+
+window.rejectContribution = async function(id) {
+  if (!['SUPER_ADMIN','ACCOUNTANT','COOPERATIVE_MANAGER'].includes(state.userProfile.role)) {
+    return showToast('Ntabwo wemerewe kwanga umusanzu.', 'error');
+  }
+  try {
+    const contribRef = doc(db, 'contributions', id);
+    const contribSnap = await getDoc(contribRef);
+    if (!contribSnap.exists()) throw new Error('Umusanzu ntabonetse.');
+    const contrib = contribSnap.data();
+    
+    await updateDoc(contribRef, { 
+      status: 'REJECTED', 
+      approvedBy: state.userProfile.name, 
+      approvedAt: serverTimestamp() 
+    });
+
+    if (contrib.userId) {
+      await addDoc(collection(db, 'notifications'), {
+        userId: contrib.userId,
+        title: 'Umusanzu Wanzwe',
+        message: `Umusanzu wawe wa ${fmtCurrency(contrib.amount)} ntiwemewe. Vugana n'ibiro.`,
+        type: 'ERROR',
+        read: false,
+        createdAt: serverTimestamp()
+      });
+    }
+    
+    await writeAuditLog('ANGA_UMUSANZU', `Yanze umusanzu ${id} kuri ${contrib.memberName}`, id);
+    showToast('Umusanzu wanzwe.', 'info');
+  } catch (err) {
+    showToast(err.message || 'Kwanga umusanzu byanze.', 'error');
+  }
+};
 
 // ============================================================
 // ACCOUNTING / REPORTS / AUDIT / SETTINGS / ANNOUNCEMENTS
@@ -2001,19 +2112,19 @@ function renderAccounting() {
   const totalRepayments = state.repayments.reduce((a,b)=>a+b.amount,0);
   document.getElementById('pageContent').innerHTML = `
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Total Savings</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalSavings)}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Share Capital</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalShares)}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Loans Disbursed</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalLoansOut)}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Repayments Received</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalRepayments)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Ubwizigame Bose</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalSavings)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Imigabane Yose</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalShares)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Inguzanyo Zatanzwe</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalLoansOut)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Ukwishyura Kwakiriwe</div><div class="kpi-value" style="font-size:20px;">${fmtCurrency(totalRepayments)}</div></div>
     </div>
-    <div class="table-wrapper"><div class="table-header"><h3>Chart of Accounts (Summary)</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Incamake y'Ibaruramari</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Account</th><th>Type</th><th>Balance</th></tr></thead>
+        <thead><tr><th>Konti</th><th>Ubwoko</th><th>Asigaye</th></tr></thead>
         <tbody>
-          <tr><td>Member Savings</td><td>Liability</td><td>${fmtCurrency(totalSavings)}</td></tr>
-          <tr><td>Share Capital</td><td>Equity</td><td>${fmtCurrency(totalShares)}</td></tr>
-          <tr><td>Loans Receivable</td><td>Asset</td><td>${fmtCurrency(totalLoansOut - totalRepayments)}</td></tr>
-          <tr><td>Interest Income</td><td>Income</td><td>${fmtCurrency(0)}</td></tr>
+          <tr><td>Ubwizigame bw'Abanyamuryango</td><td>Liability</td><td>${fmtCurrency(totalSavings)}</td></tr>
+          <tr><td>Imigabane</td><td>Equity</td><td>${fmtCurrency(totalShares)}</td></tr>
+          <tr><td>Inguzanyo zitarishyurwa</td><td>Asset</td><td>${fmtCurrency(totalLoansOut - totalRepayments)}</td></tr>
+          <tr><td>Inyungu</td><td>Income</td><td>${fmtCurrency(0)}</td></tr>
         </tbody>
       </table></div>
     </div>`;
@@ -2022,26 +2133,26 @@ function renderAccounting() {
 function renderReports() {
   document.getElementById('pageContent').innerHTML = `
     <div class="kpi-grid">
-      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('members')"><div class="kpi-icon blue"><i class="fas fa-users"></i></div><div class="kpi-label">Member Report</div><div class="kpi-sub">Download CSV</div></div>
-      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('savings')"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Savings Report</div><div class="kpi-sub">Download CSV</div></div>
-      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('loans')"><div class="kpi-icon purple"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Loans Report</div><div class="kpi-sub">Download CSV</div></div>
+      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('members')"><div class="kpi-icon blue"><i class="fas fa-users"></i></div><div class="kpi-label">Raporo y'Abanyamuryango</div><div class="kpi-sub">Kura CSV</div></div>
+      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('savings')"><div class="kpi-icon cyan"><i class="fas fa-piggy-bank"></i></div><div class="kpi-label">Raporo y'Ubwizigame</div><div class="kpi-sub">Kura CSV</div></div>
+      <div class="kpi-card" style="cursor:pointer;" onclick="exportCSV('loans')"><div class="kpi-icon purple"><i class="fas fa-hand-holding-usd"></i></div><div class="kpi-label">Raporo y'Inguzanyo</div><div class="kpi-sub">Kura CSV</div></div>
     </div>`;
 }
 
 window.exportCSV = function(type) {
   let rows = [], filename = '';
   if (type === 'members') {
-    rows = [['Member ID','Name','Phone','Email','Status']];
+    rows = [['Nimero','Amazina','Telefone','Imeyili','Imiterere']];
     state.members.forEach(m => rows.push([m.memberId,m.fullName,m.phone,m.email,m.status]));
-    filename = 'members.csv';
+    filename = 'abanyamuryango.csv';
   } else if (type === 'savings') {
-    rows = [['Member','Type','Amount','Date']];
+    rows = [['Umunyamuryango','Ubwoko','Umubare','Itariki']];
     state.savings.forEach(s => rows.push([s.memberName,s.type,s.amount,s.date]));
-    filename = 'savings.csv';
+    filename = 'ubwizigame.csv';
   } else if (type === 'loans') {
-    rows = [['Member','Amount','Purpose','Status','Applied']];
+    rows = [['Umunyamuryango','Umubare','Impamvu','Imiterere','Yasabye']];
     state.loans.forEach(l => rows.push([l.memberName,l.amount,l.purpose,l.status,l.appliedAt]));
-    filename = 'loans.csv';
+    filename = 'inguzanyo.csv';
   }
   const csv = rows.map(r => r.map(c => `"${(c??'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
@@ -2054,11 +2165,11 @@ window.exportCSV = function(type) {
 function renderAuditLogs() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Audit Logs</h3></div>
+      <div class="table-header"><h3>Ibyakozwe</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Description</th><th>Ref</th></tr></thead>
+        <thead><tr><th>Igihe</th><th>Umukoresha</th><th>Igikorwa</th><th>Ibisobanuro</th><th>Ref</th></tr></thead>
         <tbody>
-          ${state.auditLogs.length === 0 ? '<tr><td colspan="5" class="empty-state">No logs</td></tr>' :
+          ${state.auditLogs.length === 0 ? '<tr><td colspan="5" class="empty-state">Nta byakozwe</td></tr>' :
             state.auditLogs.map(l => `<tr>
               <td class="text-sm">${fmtDateTime(l.timestamp)}</td>
               <td>${sanitize(l.user)}</td>
@@ -2075,21 +2186,21 @@ function renderSettings() {
   const s = state.settings;
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Cooperative Settings</h3></div>
+      <div class="table-header"><h3>Igenamiterere ry'Ikoperative</h3></div>
       <div style="padding:22px;">
         <div class="form-row">
-          <div class="form-group"><label>Cooperative Name</label><input id="setName" value="${sanitize(s.cooperativeName||'COOP RWANDA')}" /></div>
-          <div class="form-group"><label>Currency</label><input id="setCurrency" value="${sanitize(s.currency||'RWF')}" /></div>
+          <div class="form-group"><label>Izina ry'Ikoperative</label><input id="setName" value="${sanitize(s.cooperativeName||'COOP RWANDA')}" /></div>
+          <div class="form-group"><label>Ifaranga</label><input id="setCurrency" value="${sanitize(s.currency||'RWF')}" /></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Share Price</label><input type="number" id="setSharePrice" value="${s.sharePrice||1000}" /></div>
-          <div class="form-group"><label>Loan Interest Rate (%)</label><input type="number" id="setInterest" value="${s.loanInterestRate||12}" /></div>
+          <div class="form-group"><label>Igiciro cy'Imigabane</label><input type="number" id="setSharePrice" value="${s.sharePrice||1000}" /></div>
+          <div class="form-group"><label>Inyungu ku Nguzanyo (%)</label><input type="number" id="setInterest" value="${s.loanInterestRate||12}" /></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Monthly Contribution</label><input type="number" id="setContrib" value="${s.contributionAmount||5000}" /></div>
-          <div class="form-group"><label>Address</label><input id="setAddress" value="${sanitize(s.address||'')}" /></div>
+          <div class="form-group"><label>Umusanzu wa Buri Kwezi</label><input type="number" id="setContrib" value="${s.contributionAmount||5000}" /></div>
+          <div class="form-group"><label>Aderesi</label><input id="setAddress" value="${sanitize(s.address||'')}" /></div>
         </div>
-        <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+        <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Bika Igenamiterere</button>
       </div>
     </div>`;
 }
@@ -2105,8 +2216,8 @@ window.saveSettings = async function() {
       address: document.getElementById('setAddress').value,
       updatedAt: serverTimestamp()
     }, { merge: true });
-    showToast('Settings saved');
-  } catch (e) { showToast('Failed', 'error'); }
+    showToast('Igenamiterere ryabitswe');
+  } catch (e) { showToast('Byanze', 'error'); }
 };
 
 function renderAnnouncements() {
@@ -2114,11 +2225,11 @@ function renderAnnouncements() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
       <div class="table-header">
-        <h3>Announcements</h3>
-        ${canPost ? '<button class="btn btn-primary btn-sm" onclick="openAnnouncementModal()"><i class="fas fa-plus"></i> New</button>' : ''}
+        <h3>Amatangazo</h3>
+        ${canPost ? '<button class="btn btn-primary btn-sm" onclick="openAnnouncementModal()"><i class="fas fa-plus"></i> Gishya</button>' : ''}
       </div>
       <div style="padding:16px;">
-        ${state.announcements.length === 0 ? '<div class="empty-state"><i class="fas fa-bullhorn"></i><p>No announcements</p></div>' :
+        ${state.announcements.length === 0 ? '<div class="empty-state"><i class="fas fa-bullhorn"></i><p>Nta matangazo</p></div>' :
           state.announcements.map(a => `
             <div style="border:1px solid var(--border-light);border-radius:12px;padding:14px;margin-bottom:10px;transition:var(--transition);" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.06)'" onmouseout="this.style.boxShadow='none'">
               <div style="font-weight:600;">${sanitize(a.title)}</div>
@@ -2131,25 +2242,25 @@ function renderAnnouncements() {
 }
 
 window.openAnnouncementModal = function() {
-  openModal('New Announcement', `
-    <div class="form-group"><label>Title *</label><input id="annTitle" /></div>
-    <div class="form-group"><label>Body *</label><textarea id="annBody" rows="4"></textarea></div>
-  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="submitAnnouncement()">Post</button>`);
+  openModal('Itangazo Rishya', `
+    <div class="form-group"><label>Umutwe *</label><input id="annTitle" /></div>
+    <div class="form-group"><label>Ubutumwa *</label><textarea id="annBody" rows="4"></textarea></div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Hagarika</button>
+      <button class="btn btn-primary" onclick="submitAnnouncement()">Tangaza</button>`);
 };
 
 window.submitAnnouncement = async function() {
   const title = document.getElementById('annTitle').value.trim();
   const body = document.getElementById('annBody').value.trim();
-  if (!title || !body) return showToast('Title and body required', 'error');
+  if (!title || !body) return showToast('Umutwe n\'ubutumwa birakenewe', 'error');
   try {
     await addDoc(collection(db, 'announcements'), {
       title, body, author: state.userProfile.name,
       authorId: state.currentUser.uid, createdAt: serverTimestamp()
     });
     closeModal();
-    showToast('Posted');
-  } catch (e) { showToast('Failed', 'error'); }
+    showToast('Byatangajwe');
+  } catch (e) { showToast('Byanze', 'error'); }
 };
 
 // ============================================================
@@ -2158,11 +2269,11 @@ window.submitAnnouncement = async function() {
 function renderInventory() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>Inventory</h3></div>
+      <div class="table-header"><h3>Ibikoresho</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Name</th><th>Quantity</th><th>Unit Price</th><th>Total Value</th></tr></thead>
+        <thead><tr><th>Izina</th><th>Ingano</th><th>Igiciro cya Kimwe</th><th>Agaciro kose</th></tr></thead>
         <tbody>
-          ${state.inventory.length === 0 ? '<tr><td colspan="4" class="empty-state">No inventory items</td></tr>' :
+          ${state.inventory.length === 0 ? '<tr><td colspan="4" class="empty-state">Nta bikoresho</td></tr>' :
             state.inventory.map(i => `<tr>
               <td>${sanitize(i.name)}</td>
               <td>${i.quantity || 0}</td>
@@ -2181,55 +2292,55 @@ function renderProfile() {
   const p = state.userProfile;
   const photoURL = p.photoURL || '';
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>My Profile & Settings</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Umwirondoro Wanjye n'Igenamiterere</h3></div>
       <div style="padding:22px;">
         <div style="text-align:center; margin-bottom: 24px;">
           <div class="profile-photo-wrapper">
             ${photoURL ?
-              `<img src="${photoURL}" alt="Profile Photo" id="profileImageDisplay">` :
+              `<img src="${photoURL}" alt="Ifoto" id="profileImageDisplay">` :
               `<div class="photo-placeholder" id="profileImageDisplay">${getInitials(p.name)}</div>`
             }
-            <label for="profilePhotoInput" class="photo-upload-btn" title="Upload Photo">
+            <label for="profilePhotoInput" class="photo-upload-btn" title="Shyira Ifoto">
               <i class="fas fa-camera"></i>
             </label>
             <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="uploadProfilePhoto(event)">
           </div>
-          <div class="text-sm text-muted">Click the camera icon to upload a new photo.</div>
+          <div class="text-sm text-muted">Kanda ku kamera kugira ngo ushyire ifoto nshya.</div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Full Name</label>
+            <label>Amazina Yombi</label>
             <input type="text" id="profName" value="${sanitize(p.name)}" />
           </div>
           <div class="form-group">
-            <label>Phone Number</label>
+            <label>Nimero ya Telefone</label>
             <input type="text" id="profPhone" value="${sanitize(p.phone || '')}" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Email (Read-Only)</label>
+            <label>Imeyili (Ntihindurwa)</label>
             <input type="email" value="${sanitize(p.email)}" disabled style="background:#eef2f6;cursor:not-allowed;" />
           </div>
           <div class="form-group">
-            <label>Member ID (Read-Only)</label>
+            <label>Nimero y'Umunyamuryango (Ntihindurwa)</label>
             <input type="text" value="${p.memberId || '—'}" disabled style="background:#eef2f6;cursor:not-allowed;" />
           </div>
         </div>
         
-        <button class="btn btn-primary mt-2" onclick="saveProfileChanges()"><i class="fas fa-save"></i> Save Changes</button>
+        <button class="btn btn-primary mt-2" onclick="saveProfileChanges()"><i class="fas fa-save"></i> Bika Impinduka</button>
       </div>
     </div>
 
-    <div class="table-wrapper mt-4"><div class="table-header"><h3>Security Settings</h3></div>
+    <div class="table-wrapper mt-4"><div class="table-header"><h3>Igenamiterere ry'Umutekano</h3></div>
       <div style="padding:22px;">
-        <p class="text-sm text-muted mb-2">Change your password. You must have at least 6 characters.</p>
+        <p class="text-sm text-muted mb-2">Hindura ijambo ry'ibanga. Rigomba kuba nibura inyuguti 6.</p>
         <div class="form-group" style="max-width:400px;">
-          <label>New Password</label>
-          <input type="password" id="newPwd" placeholder="Enter new password" />
+          <label>Ijambo ry'ibanga Rishya</label>
+          <input type="password" id="newPwd" placeholder="Shyiramo ijambo ry'ibanga rishya" />
         </div>
-        <button class="btn btn-secondary" onclick="changePassword()">Update Password</button>
+        <button class="btn btn-secondary" onclick="changePassword()">Hindura Ijambo ry'Ibanga</button>
       </div>
     </div>`;
 }
@@ -2237,7 +2348,7 @@ function renderProfile() {
 window.saveProfileChanges = async function() {
   const name = document.getElementById('profName').value.trim();
   const phone = document.getElementById('profPhone').value.trim();
-  if (!name) return showToast('Name cannot be empty.', 'error');
+  if (!name) return showToast('Amazina ntashobora kuba ubusa.', 'error');
 
   try {
     const uid = state.currentUser.uid;
@@ -2255,22 +2366,19 @@ window.saveProfileChanges = async function() {
     state.userProfile.phone = phone;
     renderTopbar();
     renderSidebar();
-    showToast('Profile updated successfully!', 'success');
+    showToast('Umwirondoro wahinduwe neza!', 'success');
 
   } catch (err) {
     console.error("Profile update error:", err);
-    showToast('Failed to update profile.', 'error');
+    showToast('Guhindura umwirondoro byanze.', 'error');
   }
 };
 
-// ============================================================
-// UPLOAD PROFILE PHOTO TO CLOUDINARY
-// ============================================================
 window.uploadProfilePhoto = async function(event) {
   const file = event.target.files[0];
   if (!file) return;
 
-  showToast('Uploading photo...', 'info');
+  showToast('Gushyira ifoto...', 'info');
 
   const formData = new FormData();
   formData.append('file', file);
@@ -2299,16 +2407,16 @@ window.uploadProfilePhoto = async function(event) {
 
     state.userProfile.photoURL = photoURL;
     updateAvatarUI();
-    showToast('Profile photo updated successfully!', 'success');
+    showToast('Ifoto yahinduwe neza!', 'success');
 
     const display = document.getElementById('profileImageDisplay');
     if (display) {
-      display.outerHTML = `<img src="${photoURL}" alt="Profile Photo" id="profileImageDisplay">`;
+      display.outerHTML = `<img src="${photoURL}" alt="Ifoto" id="profileImageDisplay">`;
     }
 
   } catch (err) {
     console.error("Photo upload error:", err);
-    showToast('Failed to upload photo to Cloudinary.', 'error');
+    showToast('Gushyira ifoto kuri Cloudinary byanze.', 'error');
   }
 };
 
@@ -2331,23 +2439,23 @@ function updateAvatarUI() {
 function renderMySavings() {
   const total = state.savings.filter(s=>s.type==='DEPOSIT').reduce((a,b)=>a+b.amount,0) - state.savings.filter(s=>s.type==='WITHDRAWAL').reduce((a,b)=>a+b.amount,0);
   document.getElementById('pageContent').innerHTML = `
-    <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Total Savings</div><div class="kpi-value">${fmtCurrency(total)}</div></div></div>
-    <div class="table-wrapper"><div class="table-header"><h3>My Savings</h3></div>
+    <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Ubwizigame Bwanjye</div><div class="kpi-value">${fmtCurrency(total)}</div></div></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Ubwizigame Bwanjye</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead>
-        <tbody>${state.savings.length===0?'<tr><td colspan="4" class="empty-state">No savings yet</td></tr>':
-          state.savings.map(s=>`<tr><td>${fmtDate(s.date)}</td><td><span class="status-badge ${s.type==='DEPOSIT'?'approved':'pending'}">${s.type}</span></td><td>${fmtCurrency(s.amount)}</td><td>${sanitize(s.description||'')}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Itariki</th><th>Ubwoko</th><th>Umubare</th><th>Ibisobanuro</th></tr></thead>
+        <tbody>${state.savings.length===0?'<tr><td colspan="4" class="empty-state">Nta bwizigame</td></tr>':
+          state.savings.map(s=>`<tr><td>${fmtDate(s.date)}</td><td><span class="status-badge ${s.type==='DEPOSIT'?'approved':'pending'}">${s.type === 'DEPOSIT' ? 'Kwishyura' : 'Gukuramo'}</span></td><td>${fmtCurrency(s.amount)}</td><td>${sanitize(s.description||'')}</td></tr>`).join('')}</tbody>
       </table></div></div>`;
 }
 
 function renderMyShares() {
   const total = state.shares.reduce((a,b)=>a+b.quantity*b.price,0);
   document.getElementById('pageContent').innerHTML = `
-    <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Share Value</div><div class="kpi-value">${fmtCurrency(total)}</div></div></div>
-    <div class="table-wrapper"><div class="table-header"><h3>My Shares</h3></div>
+    <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Agaciro k'Imigabane</div><div class="kpi-value">${fmtCurrency(total)}</div></div></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Imigabane Yanjye</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Date</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead>
-        <tbody>${state.shares.length===0?'<tr><td colspan="4" class="empty-state">No shares</td></tr>':
+        <thead><tr><th>Itariki</th><th>Ingano</th><th>Igiciro</th><th>Igiteranyo</th></tr></thead>
+        <tbody>${state.shares.length===0?'<tr><td colspan="4" class="empty-state">Nta migabane</td></tr>':
           state.shares.map(s=>`<tr><td>${fmtDate(s.date)}</td><td>${s.quantity}</td><td>${fmtCurrency(s.price)}</td><td>${fmtCurrency(s.quantity*s.price)}</td></tr>`).join('')}</tbody>
       </table></div></div>`;
 }
@@ -2355,14 +2463,14 @@ function renderMyShares() {
 function renderMyLoans() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
-      <div class="table-header"><h3>My Loans</h3>
-        <button class="btn btn-primary btn-sm" onclick="openLoanRequestModal()"><i class="fas fa-plus"></i> Request Loan</button>
+      <div class="table-header"><h3>Inguzanyo Zanjye</h3>
+        <button class="btn btn-primary btn-sm" onclick="openLoanRequestModal()"><i class="fas fa-plus"></i> Saba Inguzanyo</button>
       </div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Amount</th><th>Purpose</th><th>Period</th><th>Interest</th><th>Status</th><th>Applied</th></tr></thead>
-        <tbody>${state.loans.length===0?'<tr><td colspan="6" class="empty-state">No loans</td></tr>':
+        <thead><tr><th>Umubare</th><th>Impamvu</th><th>Igihe</th><th>Inyungu</th><th>Imiterere</th><th>Yasabye</th></tr></thead>
+        <tbody>${state.loans.length===0?'<tr><td colspan="6" class="empty-state">Nta nguzanyo</td></tr>':
           state.loans.map(l=>`<tr>
-            <td>${fmtCurrency(l.amount)}</td><td>${sanitize(l.purpose)}</td><td>${l.repaymentPeriod}m</td><td>${l.interestRate||state.settings.loanInterestRate}%</td>
+            <td>${fmtCurrency(l.amount)}</td><td>${sanitize(l.purpose)}</td><td>${l.repaymentPeriod} amezi</td><td>${l.interestRate||state.settings.loanInterestRate}%</td>
             <td><span class="status-badge ${(l.status||'').toLowerCase()}">${l.status}</span></td>
             <td class="text-sm">${fmtDate(l.appliedAt)}</td>
           </tr>`).join('')}</tbody>
@@ -2370,15 +2478,15 @@ function renderMyLoans() {
 }
 
 window.openLoanRequestModal = function() {
-  openModal('Request Loan', `
-    <div class="form-group"><label>Amount (RWF) *</label><input type="number" id="loanAmt" min="1000" /></div>
-    <div class="form-group"><label>Purpose *</label><input id="loanPurpose" placeholder="Business expansion" /></div>
+  openModal('Saba Inguzanyo', `
+    <div class="form-group"><label>Umubare (FRW) *</label><input type="number" id="loanAmt" min="1000" /></div>
+    <div class="form-group"><label>Impamvu *</label><input id="loanPurpose" placeholder="Guteza imbere ubucuruzi" /></div>
     <div class="form-row">
-      <div class="form-group"><label>Repayment Period (months) *</label><input type="number" id="loanPeriod" value="6" min="1" /></div>
-      <div class="form-group"><label>Interest Rate (%)</label><input type="number" id="loanRate" value="${state.settings.loanInterestRate||12}" /></div>
+      <div class="form-group"><label>Igihe cyo Kwishyura (amezi) *</label><input type="number" id="loanPeriod" value="6" min="1" /></div>
+      <div class="form-group"><label>Inyungu (%)</label><input type="number" id="loanRate" value="${state.settings.loanInterestRate||12}" /></div>
     </div>
-  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="submitLoanRequest()">Submit</button>`);
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Hagarika</button>
+      <button class="btn btn-primary" onclick="submitLoanRequest()">Ohereza</button>`);
 };
 
 window.submitLoanRequest = async function() {
@@ -2386,7 +2494,7 @@ window.submitLoanRequest = async function() {
   const purpose = document.getElementById('loanPurpose').value.trim();
   const period = Number(document.getElementById('loanPeriod').value);
   const rate = Number(document.getElementById('loanRate').value);
-  if (!amount || !purpose || !period) return showToast('Fill all required fields', 'error');
+  if (!amount || !purpose || !period) return showToast('Uzuza imyanya yose isabwa', 'error');
   try {
     await addDoc(collection(db, 'loans'), {
       memberId: state.userProfile.memberId,
@@ -2396,45 +2504,45 @@ window.submitLoanRequest = async function() {
       status: 'PENDING', appliedAt: serverTimestamp(), approvedAt: null,
       disbursedAt: null, recommendedBy: null
     });
-    await writeAuditLog('LOAN_REQUEST', `Requested ${fmtCurrency(amount)}`, state.userProfile.memberId);
+    await writeAuditLog('SABA_INGUZANYO', `Yasabye ${fmtCurrency(amount)}`, state.userProfile.memberId);
     closeModal();
-    showToast('Loan request submitted');
-  } catch (e) { showToast('Failed', 'error'); }
+    showToast('Ubusabe bw\'inguzanyo bwoherejwe');
+  } catch (e) { showToast('Byanze', 'error'); }
 };
 
 function renderMyRepayments() {
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>My Repayments</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Ukwishyura Kwanjye</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Date</th><th>Loan</th><th>Amount</th></tr></thead>
-        <tbody>${state.repayments.length===0?'<tr><td colspan="3" class="empty-state">No repayments</td></tr>':
+        <thead><tr><th>Itariki</th><th>Inguzanyo</th><th>Umubare</th></tr></thead>
+        <tbody>${state.repayments.length===0?'<tr><td colspan="3" class="empty-state">Nta kwishyura</td></tr>':
           state.repayments.map(r=>`<tr><td>${fmtDate(r.date)}</td><td class="text-sm">${(r.loanId||'').slice(0,8)}</td><td>${fmtCurrency(r.amount)}</td></tr>`).join('')}</tbody>
       </table></div></div>`;
 }
 
 window.openContributionModal = function() {
-  openModal('Make Contribution', `
-    <p class="text-sm text-muted mb-4">Enter the amount you want to contribute to the cooperative.</p>
+  openModal('Tanga Umusanzu', `
+    <p class="text-sm text-muted mb-4">Shyiramo umubare w'umusanzu ushaka gutanga.</p>
     <div class="form-group">
-      <label>Amount (RWF) *</label>
-      <input type="number" id="contribAmt" min="100" placeholder="e.g. 5000" />
+      <label>Umubare (FRW) *</label>
+      <input type="number" id="contribAmt" min="100" placeholder="Urugero: 5000" />
     </div>
     <div class="form-group">
-      <label>Payment Method *</label>
+      <label>Uburyo bwo Kwishyura *</label>
       <select id="contribType">
-        <option value="CASH">Cash</option>
+        <option value="CASH">Amafaranga (Cash)</option>
         <option value="MOBILE_MONEY">Mobile Money</option>
         <option value="BANK_TRANSFER">Bank Transfer</option>
       </select>
     </div>
-  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="submitContribution()">Submit Contribution</button>`);
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Hagarika</button>
+      <button class="btn btn-primary" onclick="submitContribution()">Ohereza Umusanzu</button>`);
 };
 
 window.submitContribution = async function() {
   const amount = Number(document.getElementById('contribAmt').value);
   const type = document.getElementById('contribType').value;
-  if (!amount || amount <= 0) return showToast('Please enter a valid amount.', 'error');
+  if (!amount || amount <= 0) return showToast('Shyiramo umubare wemewe.', 'error');
 
   try {
     const memberId = state.userProfile.memberId;
@@ -2449,16 +2557,16 @@ window.submitContribution = async function() {
 
     await addDoc(collection(db, 'notifications'), {
       userId: state.currentUser.uid,
-      title: 'Contribution Submitted',
-      message: `Your contribution of ${fmtCurrency(amount)} is pending approval.`,
+      title: 'Umusanzu Woherejwe',
+      message: `Umusanzu wawe wa ${fmtCurrency(amount)} utegereje kwemezwa.`,
       type: 'INFO', read: false, createdAt: serverTimestamp()
     });
 
-    await writeAuditLog('CONTRIBUTION_REQUEST', `Requested contribution of ${fmtCurrency(amount)}`, memberId);
+    await writeAuditLog('SABA_UMUSANZU', `Yasabye umusanzu wa ${fmtCurrency(amount)}`, memberId);
     closeModal();
-    showToast('Contribution submitted successfully. Awaiting approval.', 'success');
+    showToast('Umusanzu woherejwe neza. Utegereje kwemezwa.', 'success');
   } catch (e) {
-    showToast('Failed to submit contribution.', 'error');
+    showToast('Kohereza umusanzu byanze.', 'error');
   }
 };
 
@@ -2466,41 +2574,41 @@ function renderMyContributions() {
   document.getElementById('pageContent').innerHTML = `
     <div class="table-wrapper">
       <div class="table-header">
-        <h3>My Contributions</h3>
-        <button class="btn btn-primary btn-sm" onclick="openContributionModal()"><i class="fas fa-plus"></i> Make Contribution</button>
+        <h3>Umusanzu Wanjye</h3>
+        <button class="btn btn-primary btn-sm" onclick="openContributionModal()"><i class="fas fa-plus"></i> Tanga Umusanzu</button>
       </div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Date</th><th>Amount</th><th>Type</th><th>Status</th></tr></thead>
-        <tbody>${state.contributions.length===0?'<tr><td colspan="4" class="empty-state">No contributions</td></tr>':
+        <thead><tr><th>Itariki</th><th>Umubare</th><th>Ubwoko</th><th>Imiterere</th></tr></thead>
+        <tbody>${state.contributions.length===0?'<tr><td colspan="4" class="empty-state">Nta musanzu</td></tr>':
           state.contributions.map(c=>`<tr><td>${fmtDate(c.date)}</td><td>${fmtCurrency(c.amount)}</td><td>${sanitize(c.type)}</td><td><span class="status-badge ${(c.status||'').toLowerCase()}">${c.status}</span></td></tr>`).join('')}</tbody>
       </table></div></div>`;
 }
 
 function renderTransactions() {
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>My Transactions</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Ibyakozwe</h3></div>
       <div class="table-scroll"><table>
-        <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead>
-        <tbody>${state.transactions.length===0?'<tr><td colspan="4" class="empty-state">No transactions</td></tr>':
+        <thead><tr><th>Itariki</th><th>Ubwoko</th><th>Ibisobanuro</th><th>Umubare</th></tr></thead>
+        <tbody>${state.transactions.length===0?'<tr><td colspan="4" class="empty-state">Nta byakozwe</td></tr>':
           state.transactions.map(t=>`<tr><td>${fmtDate(t.date)}</td><td><span class="tag">${t.type}</span></td><td>${sanitize(t.description)}</td><td>${fmtCurrency(t.amount)}</td></tr>`).join('')}</tbody>
       </table></div></div>`;
 }
 
 function renderStatements() {
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>My Statements</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Inyemezabwishyu</h3></div>
       <div style="padding:22px;">
-        <p class="text-sm text-muted">Download your account statement.</p>
-        <button class="btn btn-primary mt-4" onclick="exportCSV('savings')"><i class="fas fa-download"></i> Download Savings CSV</button>
+        <p class="text-sm text-muted">Kura inyemezabwishyu ya konti yawe.</p>
+        <button class="btn btn-primary mt-4" onclick="exportCSV('savings')"><i class="fas fa-download"></i> Kura CSV y'Ubwizigame</button>
       </div>
     </div>`;
 }
 
 function renderNotificationsPage() {
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>My Notifications</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Amatangazo Yanjye</h3></div>
       <div style="padding:16px;">
-        ${state.notifications.length === 0 ? '<div class="empty-state"><i class="fas fa-bell-slash"></i><p>No notifications</p></div>' :
+        ${state.notifications.length === 0 ? '<div class="empty-state"><i class="fas fa-bell-slash"></i><p>Nta matangazo</p></div>' :
           state.notifications.map(n => `
             <div style="padding:12px;border-bottom:1px solid var(--border-light);${n.read?'':'background:#f0f9ff;'}">
               <div style="font-weight:600;">${sanitize(n.title)}</div>
@@ -2514,9 +2622,9 @@ function renderNotificationsPage() {
 
 function renderSupport() {
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>Support Center</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Ubufasha</h3></div>
       <div style="padding:22px;">
-        <p class="text-sm">Contact the cooperative office for assistance:</p>
+        <p class="text-sm">Vugana n'ibiro by'ikoperative kugira ngo ubone ubufasha:</p>
         <p class="mt-2"><i class="fas fa-phone"></i> <strong>${state.settings.contact || '+250 788 000 000'}</strong></p>
         <p class="mt-2"><i class="fas fa-map-marker-alt"></i> ${sanitize(state.settings.address || 'Kigali, Rwanda')}</p>
       </div>
@@ -2525,23 +2633,23 @@ function renderSupport() {
 
 function renderSecurity() {
   document.getElementById('pageContent').innerHTML = `
-    <div class="table-wrapper"><div class="table-header"><h3>Security</h3></div>
+    <div class="table-wrapper"><div class="table-header"><h3>Umutekano</h3></div>
       <div style="padding:22px;">
-        <p class="text-sm text-muted">Change your password.</p>
-        <div class="form-group mt-4" style="max-width:400px;"><label>New Password</label><input type="password" id="newPwd" /></div>
-        <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+        <p class="text-sm text-muted">Hindura ijambo ry'ibanga.</p>
+        <div class="form-group mt-4" style="max-width:400px;"><label>Ijambo ry'ibanga Rishya</label><input type="password" id="newPwd" /></div>
+        <button class="btn btn-primary" onclick="changePassword()">Hindura Ijambo ry'Ibanga</button>
       </div>
     </div>`;
 }
 
 window.changePassword = async function() {
   const pwd = document.getElementById('newPwd').value;
-  if (!pwd || pwd.length < 6) return showToast('Password must be at least 6 characters', 'error');
+  if (!pwd || pwd.length < 6) return showToast('Ijambo ry\'ibanga rigomba kuba nibura inyuguti 6', 'error');
   try {
     await updatePassword(state.currentUser, pwd);
-    showToast('Password updated');
+    showToast('Ijambo ry\'ibanga ryahinduwe');
   } catch (e) {
-    showToast('Update failed. Re-login and try again.', 'error');
+    showToast('Guhindura byanze. Ongera winjire ugerageze.', 'error');
   }
 };
 
@@ -2549,7 +2657,42 @@ window.changePassword = async function() {
 // GLOBAL SEARCH
 // ============================================================
 window.handleSearch = function(q) {
-  if (!q) return;
+  if (!q) {
+    renderPage(activeNav);
+    return;
+  }
+  q = q.toLowerCase();
+  if (activeNav === 'members') {
+    const filtered = state.members.filter(m => 
+      (m.fullName||'').toLowerCase().includes(q) || 
+      (m.memberId||'').toLowerCase().includes(q) || 
+      (m.phone||'').includes(q)
+    );
+    document.getElementById('pageContent').innerHTML = `
+      <div class="table-wrapper">
+        <div class="table-header"><h3>Abanyamuryango (${filtered.length})</h3></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Nimero</th><th>Amazina</th><th>Telefone</th><th>Imeyili</th><th>Uruhare</th><th>Imiterere</th><th>Yinjiye</th><th>Ibikorwa</th></tr></thead>
+          <tbody>
+            ${filtered.length === 0 ? '<tr><td colspan="8" class="empty-state">Nta wabonetse</td></tr>' :
+              filtered.map(m => `<tr>
+                <td><strong>${m.memberId || m.id}</strong></td>
+                <td>${sanitize(m.fullName || m.name)}</td>
+                <td>${sanitize(m.phone)}</td>
+                <td>${sanitize(m.email)}</td>
+                <td><span class="tag">${ROLE_LABELS[m.role] || m.role || 'Umunyamuryango'}</span></td>
+                <td><span class="status-badge ${(m.status||'').toLowerCase()}">${m.status}</span></td>
+                <td class="text-sm">${fmtDate(m.createdAt || m.regDate)}</td>
+                <td>
+                  <button class="btn btn-sm btn-secondary" onclick="openRoleModal('${m.id}','${m.memberId || ''}','${m.role || 'MEMBER'}')" title="Hindura Uruhare"><i class="fas fa-user-tag"></i></button>
+                  <button class="btn btn-sm btn-secondary" onclick="openStatusModal('${m.id}','${m.status}')" title="Hindura Imiterere"><i class="fas fa-toggle-on"></i></button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table></div>
+      </div>
+    `;
+  }
 };
 
 // Expose functions
